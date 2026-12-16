@@ -1,0 +1,21 @@
+# Ablation (Table III): SCProtoNet w/o Sim-BFF (standard unidirectional FPN)
+name: scprotonet_no_simbff_coco
+
+backbone: swin_tiny
+pretrained_backbone: true
+fpn_channels: 256
+fusion_mode: fpn_only
+use_c2_for_proto: false
+use_scconv: true
+use_dysample: true
+num_prototypes: 32
+
+img_size: 544
+dataset: coco
+data_root: data/coco2017
+epochs: 36
+batch_size: 16
+lr: 0.0001
+weight_decay: 0.05
+warmup_epochs: 2.0
+use_amp: true

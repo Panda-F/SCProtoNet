@@ -1,0 +1,22 @@
+# Ablation (Table IV): SCProtoNet with ResNet-50 backbone
+name: scprotonet_r50_coco
+
+backbone: resnet50
+pretrained_backbone: true
+fpn_channels: 256
+fusion_mode: adaptive
+use_c2_for_proto: true
+use_scconv: true
+use_dysample: true
+num_prototypes: 32
+
+img_size: 544
+dataset: coco
+data_root: data/coco2017
+epochs: 36
+batch_size: 16
+lr: 0.0002
+backbone_lr_mult: 0.5
+weight_decay: 0.05
+warmup_epochs: 2.0
+use_amp: true

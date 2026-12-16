@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.DS_Store
+
+# Datasets, logs, and checkpoints
+data/
+runs/
+weights/
+outputs/
+tensorboard_log/
+*.pth
+*.pt
+*.safetensors
+*.onnx
+*.engine
