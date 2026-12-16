@@ -1,360 +1,328 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 650" width="1380" height="650">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" width="1440" height="740">
   <defs>
     <style>
-      .title { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #0F172A; }
-      .label { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1E293B; }
-      .sub { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #475569; }
-      .tag { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #334155; }
-      .math { font-family: "STIX Two Math", "STIX Two Text", Georgia, serif; font-style: italic; fill: #1E293B; }
+      .serif-title { font-family: "Georgia", "STIX Two Text", serif; font-weight: 400; fill: #141413; }
+      .serif-sec { font-family: "Georgia", "STIX Two Text", serif; font-weight: 400; fill: #141413; }
+      .sans { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #262523; }
+      .sans-med { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 500; fill: #141413; }
+      .sans-semi { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #141413; }
+      .sans-sub { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #5E5D59; }
+      .eyebrow { font-family: "Menlo", "SF Mono", monospace; font-weight: 600; letter-spacing: 1.2px; fill: #73716A; }
+      .mono { font-family: "Menlo", "SF Mono", monospace; font-weight: 400; fill: #4A4945; }
+      .mono-muted { font-family: "Menlo", "SF Mono", monospace; font-weight: 400; fill: #73716A; }
+      .math { font-family: "STIX Two Math", "STIX Two Text", Georgia, serif; font-style: italic; fill: #141413; }
       .math-rm { font-family: "STIX Two Text", Georgia, serif; font-style: normal; }
-      .mono { font-family: "Menlo", "SF Mono", monospace; fill: #334155; }
     </style>
 
-    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
-    </filter>
-
-    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
+    <!-- Sleek editorial arrowheads -->
+    <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#4A4945"/>
     </marker>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563EB"/>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#3B5B7C"/>
     </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D97706"/>
+    <marker id="arrClay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#C86446"/>
     </marker>
-    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#EA580C"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/>
-    </marker>
-    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7C3AED"/>
+    <marker id="arrSage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#3F7260"/>
     </marker>
 
-    <linearGradient id="protoGrad1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0EA5E9"/>
-      <stop offset="50%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#1E3A8A"/>
+    <linearGradient id="protoMap1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3F7260"/>
+      <stop offset="55%" stop-color="#6FA08C"/>
+      <stop offset="100%" stop-color="#274A43"/>
     </linearGradient>
-    <linearGradient id="protoGrad2" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1D4ED8"/>
-      <stop offset="55%" stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#34D399"/>
-    </linearGradient>
-    <linearGradient id="protoGrad3" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0284C7"/>
-      <stop offset="60%" stop-color="#14B8A6"/>
-      <stop offset="100%" stop-color="#1E40AF"/>
-    </linearGradient>
-    <linearGradient id="sceneBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E2E8F0"/>
-      <stop offset="52%" stop-color="#CBD5E1"/>
-      <stop offset="53%" stop-color="#DCFCE7"/>
-      <stop offset="100%" stop-color="#BBF7D0"/>
+    <linearGradient id="protoMap2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2D4F63"/>
+      <stop offset="60%" stop-color="#5B8FA3"/>
+      <stop offset="100%" stop-color="#96BEB0"/>
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="1380" height="650" fill="#FFFFFF"/>
+  <!-- Warm Alabaster Canvas -->
+  <rect x="0" y="0" width="1440" height="740" fill="#FAF9F5"/>
 
-  <!-- ===================== STAGE CONTAINERS ===================== -->
-  <!-- 1. Swin Transformer Tiny Backbone -->
-  <rect x="26" y="22" width="302" height="546" rx="14" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <rect x="46" y="36" width="262" height="28" rx="7" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="177" y="55" text-anchor="middle" font-size="13.5" class="title" fill="#1E40AF">Swin Transformer Tiny Backbone</text>
+  <!-- ==================== EDITORIAL HEADER ==================== -->
+  <text x="44" y="42" font-size="10.2" class="eyebrow">ARCHITECTURE OVERVIEW  ·  IJCNN 2025</text>
+  <text x="44" y="72" font-size="23" class="serif-title">SCProtoNet: Spatial and Channel Reconstruction Prototype Network</text>
+  <text x="44" y="94" font-size="12.2" class="sans-sub">Single-stage real-time instance segmentation coupling Swin-Tiny hierarchical encoding, adaptive bi-directional feature fusion (Sim-BFF), and reconstructed prototype generation (SCRPG).</text>
+  <line x1="44" y1="108" x2="1396" y2="108" stroke="#E2DFD5" stroke-width="1"/>
 
-  <!-- 2. Sim-BFF Container -->
-  <rect x="348" y="22" width="498" height="428" rx="14" fill="#FFFBEB" fill-opacity="0.55" stroke="#FCD34D" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <rect x="382" y="36" width="430" height="28" rx="7" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
-  <text x="597" y="55" text-anchor="middle" font-size="13.5" class="title" fill="#92400E">Simplified Bi-directional Feature Fusion (Sim-BFF)</text>
+  <!-- ==================== 4 EDITORIAL STAGE PANELS ==================== -->
+  <!-- Panel 01: Backbone -->
+  <rect x="44" y="124" width="290" height="548" rx="12" fill="#F3F1EA" stroke="#E2DFD5" stroke-width="1"/>
+  <text x="64" y="148" font-size="9.5" class="eyebrow">01 · BACKBONE</text>
+  <text x="64" y="168" font-size="15" class="serif-sec">Swin Transformer Tiny</text>
 
-  <text x="468" y="80" text-anchor="middle" font-size="11.3" class="tag" fill="#B45309">Top-Down Path (P₆ → P₂)</text>
-  <text x="735" y="80" text-anchor="middle" font-size="11.3" class="tag" fill="#C2410C">Bottom-Up Adaptive Path (N₂ → N₆)</text>
+  <!-- Panel 02: Sim-BFF -->
+  <rect x="352" y="124" width="498" height="410" rx="12" fill="#F3F1EA" stroke="#E2DFD5" stroke-width="1"/>
+  <text x="372" y="148" font-size="9.5" class="eyebrow" fill="#9E4A31">02 · FEATURE FUSION</text>
+  <text x="372" y="168" font-size="15" class="serif-sec">Simplified Bi-directional Fusion (Sim-BFF)</text>
 
-  <!-- 3. SCRPG Container -->
-  <rect x="348" y="464" width="498" height="104" rx="14" fill="#ECFDF5" fill-opacity="0.72" stroke="#6EE7B7" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <rect x="454" y="472" width="376" height="20" rx="5" fill="#D1FAE5" fill-opacity="0.85"/>
-  <text x="642" y="486" text-anchor="middle" font-size="11.3" class="title" fill="#065F46">SCRPG · Spatial &amp; Channel Reconstruction Prototype Generation</text>
+  <!-- Panel 03: SCRPG (highlighted with subtle warm terracotta wash) -->
+  <rect x="352" y="548" width="498" height="124" rx="12" fill="#F6ECE7" stroke="#DFBFB2" stroke-width="1"/>
+  <text x="454" y="571" font-size="9.5" class="eyebrow" fill="#9E4A31">03 · PROTOTYPE GENERATION (SCRPG)</text>
+  <text x="704" y="571" font-size="10.2" class="sans-sub" fill="#7D4A3B">SCConv + DySample</text>
 
-  <!-- 4. Detection & Mask Assembly Container -->
-  <rect x="870" y="22" width="484" height="546" rx="14" fill="#FAF5FF" fill-opacity="0.55" stroke="#C4B5FD" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <rect x="916" y="36" width="392" height="28" rx="7" fill="#EDE9FE" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="1112" y="55" text-anchor="middle" font-size="13.5" class="title" fill="#5B21B6">Prediction Head &amp; Prototype Mask Assembly</text>
+  <!-- Panel 04: Decoding & Assembly -->
+  <rect x="868" y="124" width="528" height="548" rx="12" fill="#F3F1EA" stroke="#E2DFD5" stroke-width="1"/>
+  <text x="888" y="148" font-size="9.5" class="eyebrow">04 · DECODING &amp; MASK ASSEMBLY</text>
+  <text x="888" y="168" font-size="15" class="serif-sec">Prediction Head &amp; Linear Combination</text>
 
 
-  <g transform="translate(93, 490)" filter="url(#cardShadow)">
-    <rect x="0" y="0" width="174" height="56" rx="7" fill="url(#sceneBg)" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="42" cy="21" r="6" fill="#475569"/>
-    <rect x="35" y="28" width="14" height="18" rx="4" fill="#64748B"/>
-    <circle cx="88" cy="19" r="7" fill="#334155"/>
-    <rect x="79" y="27" width="18" height="21" rx="5" fill="#475569"/>
-    <circle cx="132" cy="23" r="5.5" fill="#475569"/>
-    <rect x="125" y="29" width="14" height="17" rx="4" fill="#64748B"/>
-    <g stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.9">
-      <line x1="29" y1="0" x2="29" y2="56"/><line x1="58" y1="0" x2="58" y2="56"/>
-      <line x1="87" y1="0" x2="87" y2="56"/><line x1="116" y1="0" x2="116" y2="56"/>
-      <line x1="145" y1="0" x2="145" y2="56"/>
-      <line x1="0" y1="18.7" x2="174" y2="18.7"/><line x1="0" y1="37.3" x2="174" y2="37.3"/>
+  <!-- Input Patch Grid Visual -->
+  <g transform="translate(88, 580)">
+    <rect x="0" y="0" width="204" height="58" rx="7" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.1"/>
+    <!-- Subtle tonal scene blocks inside patch grid -->
+    <path d="M 14 52 C 18 24, 52 20, 62 52 Z" fill="#DDE5ED"/>
+    <path d="M 56 52 C 66 14, 118 12, 130 52 Z" fill="#E8D8D0"/>
+    <path d="M 122 52 C 132 22, 174 22, 186 52 Z" fill="#D9E6DF"/>
+    <!-- Clean 4x4 patch partition hairlines -->
+    <g stroke="#FAF9F5" stroke-width="1">
+      <line x1="34" y1="0" x2="34" y2="58"/><line x1="68" y1="0" x2="68" y2="58"/>
+      <line x1="102" y1="0" x2="102" y2="58"/><line x1="136" y1="0" x2="136" y2="58"/>
+      <line x1="170" y1="0" x2="170" y2="58"/>
+      <line x1="0" y1="19.3" x2="204" y2="19.3"/><line x1="0" y1="38.6" x2="204" y2="38.6"/>
     </g>
+    <rect x="0" y="0" width="204" height="58" rx="7" fill="none" stroke="#CFCBC0" stroke-width="1.1"/>
   </g>
-  <text x="180" y="560" text-anchor="middle" font-size="10.8" class="sub">Input Image (H × W × 3) + 4×4 Patch Partition</text>
+  <text x="190" y="655" text-anchor="middle" font-size="10" class="mono-muted">Input Image  [3, H, W]  ·  4×4 Patches</text>
 
-  <rect x="108" y="448" width="144" height="22" rx="5" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1.2"/>
-  <text x="180" y="463" text-anchor="middle" font-size="11" font-weight="600" font-family="Helvetica Neue, Arial, sans-serif" fill="#FFFFFF">Linear Embedding (C=96)</text>
-  <line x1="180" y1="490" x2="180" y2="473" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
-  <line x1="180" y1="448" x2="180" y2="424" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <!-- Linear Embedding Pill -->
+  <rect x="112" y="534" width="156" height="24" rx="5" fill="#2D3A4B"/>
+  <text x="190" y="550" text-anchor="middle" font-size="10.5" font-weight="500" font-family="Helvetica Neue, Arial, sans-serif" fill="#FAF9F5">Linear Embedding (C=96)</text>
+  <line x1="190" y1="580" x2="190" y2="562" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
+  <line x1="190" y1="534" x2="190" y2="500" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
 
-<polygon points="100.0,414.0 238.0,414.0 238.0,421.0 100.0,421.0" fill="#93C5FD" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="238.0,414.0 260.0,394.0 260.0,401.0 238.0,421.0" fill="#93C5FD" fill-opacity="0.82" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="122.0,394.0 260.0,394.0 238.0,414.0 100.0,414.0" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="180" y="407.8" text-anchor="middle" font-size="10.8" class="label" fill="#1E3A8A">Stage 1 (×2)</text>
-<text x="96.0" y="407.8" text-anchor="end" font-size="9.8" class="mono">H/4, 96</text>
-<line x1="180" y1="392.0" x2="180" y2="346.0" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arrowBlue)"/>
-<text x="188" y="368.0" font-size="9.2" class="sub" fill="#3B82F6">Patch Merge</text>
-<polygon points="109.0,335.0 229.0,335.0 229.0,342.0 109.0,342.0" fill="#93C5FD" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="229.0,335.0 251.0,317.0 251.0,324.0 229.0,342.0" fill="#93C5FD" fill-opacity="0.82" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="131.0,317.0 251.0,317.0 229.0,335.0 109.0,335.0" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="180" y="329.8" text-anchor="middle" font-size="10.8" class="label" fill="#1E3A8A">Stage 2 (×2)</text>
-<text x="105.0" y="329.8" text-anchor="end" font-size="9.8" class="mono">H/8, 192</text>
-<line x1="180" y1="315.0" x2="180" y2="269.0" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arrowBlue)"/>
-<text x="188" y="291.0" font-size="9.2" class="sub" fill="#3B82F6">Patch Merge</text>
-<polygon points="118.0,258.0 220.0,258.0 220.0,265.0 118.0,265.0" fill="#93C5FD" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="220.0,258.0 242.0,242.0 242.0,249.0 220.0,265.0" fill="#93C5FD" fill-opacity="0.82" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="140.0,242.0 242.0,242.0 220.0,258.0 118.0,258.0" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="180" y="253.8" text-anchor="middle" font-size="10.8" class="label" fill="#1E3A8A">Stage 3 (×6)</text>
-<text x="114.0" y="253.8" text-anchor="end" font-size="9.8" class="mono">H/16, 384</text>
-<line x1="180" y1="240.0" x2="180" y2="194.5" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arrowBlue)"/>
-<text x="188" y="216.0" font-size="9.2" class="sub" fill="#3B82F6">Patch Merge</text>
-<polygon points="126.0,183.5 212.0,183.5 212.0,190.5 126.0,190.5" fill="#93C5FD" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="212.0,183.5 234.0,168.5 234.0,175.5 212.0,190.5" fill="#93C5FD" fill-opacity="0.82" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="148.0,168.5 234.0,168.5 212.0,183.5 126.0,183.5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="180" y="179.8" text-anchor="middle" font-size="10.8" class="label" fill="#1E3A8A">Stage 4 (×2)</text>
-<text x="122.0" y="179.8" text-anchor="end" font-size="9.8" class="mono">H/32, 768</text>
-<line x1="264.0" y1="404" x2="386.0" y2="404" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
-<text x="325.0" y="398" text-anchor="middle" font-size="9.5" class="sub">1×1 Conv</text>
-<line x1="255.0" y1="326" x2="396.0" y2="326" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
-<text x="325.5" y="320" text-anchor="middle" font-size="9.5" class="sub">1×1 Conv</text>
-<line x1="246.0" y1="250" x2="405.0" y2="250" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
-<text x="325.5" y="244" text-anchor="middle" font-size="9.5" class="sub">1×1 Conv</text>
-<line x1="238.0" y1="176" x2="414.0" y2="176" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
-<text x="326.0" y="170" text-anchor="middle" font-size="9.5" class="sub">1×1 Conv</text>
-<polygon points="429.0,110.5 485.0,110.5 485.0,116.5 429.0,116.5" fill="#FCD34D" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="485.0,110.5 507.0,97.5 507.0,103.5 485.0,116.5" fill="#FCD34D" fill-opacity="0.82" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="451.0,97.5 507.0,97.5 485.0,110.5 429.0,110.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="468" y="108.0" text-anchor="middle" font-size="11.5" class="title" fill="#92400E">P6</text>
-<polygon points="420.0,183.0 494.0,183.0 494.0,189.0 420.0,189.0" fill="#FCD34D" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="494.0,183.0 516.0,169.0 516.0,175.0 494.0,189.0" fill="#FCD34D" fill-opacity="0.82" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="442.0,169.0 516.0,169.0 494.0,183.0 420.0,183.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="468" y="180.0" text-anchor="middle" font-size="11.5" class="title" fill="#92400E">P5</text>
-<polygon points="411.0,258.0 503.0,258.0 503.0,264.0 411.0,264.0" fill="#FCD34D" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="503.0,258.0 525.0,242.0 525.0,248.0 503.0,264.0" fill="#FCD34D" fill-opacity="0.82" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="433.0,242.0 525.0,242.0 503.0,258.0 411.0,258.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="468" y="254.0" text-anchor="middle" font-size="11.5" class="title" fill="#92400E">P4</text>
-<polygon points="402.0,335.0 512.0,335.0 512.0,341.0 402.0,341.0" fill="#FCD34D" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="512.0,335.0 534.0,317.0 534.0,323.0 512.0,341.0" fill="#FCD34D" fill-opacity="0.82" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="424.0,317.0 534.0,317.0 512.0,335.0 402.0,335.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="468" y="330.0" text-anchor="middle" font-size="11.5" class="title" fill="#92400E">P3</text>
-<polygon points="392.0,414.0 522.0,414.0 522.0,420.0 392.0,420.0" fill="#FCD34D" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="522.0,414.0 544.0,394.0 544.0,400.0 522.0,420.0" fill="#FCD34D" fill-opacity="0.82" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="414.0,394.0 544.0,394.0 522.0,414.0 392.0,414.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="468" y="408.0" text-anchor="middle" font-size="11.5" class="title" fill="#92400E">P2</text>
-<line x1="468" y1="167" x2="468" y2="120" stroke="#D97706" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrowAmber)"/>
-<text x="478" y="143.0" font-size="9.3" class="sub" fill="#B45309">↓2 Conv</text>
-<line x1="468" y1="192" x2="468" y2="238" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
-<text x="477" y="216.0" font-size="9.3" class="sub" fill="#B45309">↑2 Up</text>
-<line x1="468" y1="266" x2="468" y2="314" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
-<text x="477" y="291.0" font-size="9.3" class="sub" fill="#B45309">↑2 Up</text>
-<line x1="468" y1="342" x2="468" y2="392" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
-<text x="477" y="368.0" font-size="9.3" class="sub" fill="#B45309">↑2 Up</text>
-<polygon points="696.0,110.5 752.0,110.5 752.0,116.5 696.0,116.5" fill="#FDBA74" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="752.0,110.5 774.0,97.5 774.0,103.5 752.0,116.5" fill="#FDBA74" fill-opacity="0.82" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="718.0,97.5 774.0,97.5 752.0,110.5 696.0,110.5" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="735" y="108.0" text-anchor="middle" font-size="11.5" class="title" fill="#9A3412">N6</text>
-<line x1="511.0" y1="104" x2="588.5" y2="104" stroke="#EA580C" stroke-width="1.5"/>
-<line x1="612.5" y1="104" x2="690.0" y2="104" stroke="#EA580C" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
-<circle cx="600.5" cy="104" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.35"/>
-<text x="600.5" y="108.0" text-anchor="middle" font-size="11.5" class="math" fill="#C2410C">λ</text>
-<polygon points="687.0,183.0 761.0,183.0 761.0,189.0 687.0,189.0" fill="#FDBA74" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="761.0,183.0 783.0,169.0 783.0,175.0 761.0,189.0" fill="#FDBA74" fill-opacity="0.82" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="709.0,169.0 783.0,169.0 761.0,183.0 687.0,183.0" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="735" y="180.0" text-anchor="middle" font-size="11.5" class="title" fill="#9A3412">N5</text>
-<line x1="520.0" y1="176" x2="588.5" y2="176" stroke="#EA580C" stroke-width="1.5"/>
-<line x1="612.5" y1="176" x2="681.0" y2="176" stroke="#EA580C" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
-<circle cx="600.5" cy="176" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.35"/>
-<text x="600.5" y="180.0" text-anchor="middle" font-size="11.5" class="math" fill="#C2410C">λ</text>
-<polygon points="678.0,258.0 770.0,258.0 770.0,264.0 678.0,264.0" fill="#FDBA74" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="770.0,258.0 792.0,242.0 792.0,248.0 770.0,264.0" fill="#FDBA74" fill-opacity="0.82" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="700.0,242.0 792.0,242.0 770.0,258.0 678.0,258.0" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="735" y="254.0" text-anchor="middle" font-size="11.5" class="title" fill="#9A3412">N4</text>
-<line x1="529.0" y1="250" x2="588.5" y2="250" stroke="#EA580C" stroke-width="1.5"/>
-<line x1="612.5" y1="250" x2="672.0" y2="250" stroke="#EA580C" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
-<circle cx="600.5" cy="250" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.35"/>
-<text x="600.5" y="254.0" text-anchor="middle" font-size="11.5" class="math" fill="#C2410C">λ</text>
-<polygon points="669.0,335.0 779.0,335.0 779.0,341.0 669.0,341.0" fill="#FDBA74" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="779.0,335.0 801.0,317.0 801.0,323.0 779.0,341.0" fill="#FDBA74" fill-opacity="0.82" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="691.0,317.0 801.0,317.0 779.0,335.0 669.0,335.0" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="735" y="330.0" text-anchor="middle" font-size="11.5" class="title" fill="#9A3412">N3</text>
-<line x1="538.0" y1="326" x2="588.5" y2="326" stroke="#EA580C" stroke-width="1.5"/>
-<line x1="612.5" y1="326" x2="663.0" y2="326" stroke="#EA580C" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
-<circle cx="600.5" cy="326" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.35"/>
-<text x="600.5" y="330.0" text-anchor="middle" font-size="11.5" class="math" fill="#C2410C">λ</text>
-<polygon points="659.0,414.0 789.0,414.0 789.0,420.0 659.0,420.0" fill="#FDBA74" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="789.0,414.0 811.0,394.0 811.0,400.0 789.0,420.0" fill="#FDBA74" fill-opacity="0.82" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<polygon points="681.0,394.0 811.0,394.0 789.0,414.0 659.0,414.0" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.35" stroke-linejoin="round"/>
-<text x="735" y="408.0" text-anchor="middle" font-size="11.5" class="title" fill="#9A3412">N2</text>
-<line x1="548.0" y1="404" x2="588.5" y2="404" stroke="#EA580C" stroke-width="1.5"/>
-<line x1="612.5" y1="404" x2="653.0" y2="404" stroke="#EA580C" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
-<circle cx="600.5" cy="404" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.35"/>
-<text x="600.5" y="408.0" text-anchor="middle" font-size="11.5" class="math" fill="#C2410C">λ</text>
-<line x1="735" y1="392" x2="735" y2="342" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
-<text x="744" y="368.0" font-size="9.3" class="sub" fill="#C2410C">↓2 Down</text>
-<line x1="735" y1="314" x2="735" y2="266" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
-<text x="744" y="291.0" font-size="9.3" class="sub" fill="#C2410C">↓2 Down</text>
-<line x1="735" y1="238" x2="735" y2="192" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
-<text x="744" y="216.0" font-size="9.3" class="sub" fill="#C2410C">↓2 Down</text>
-<line x1="735" y1="164" x2="735" y2="120" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
-<text x="744" y="143.0" font-size="9.3" class="sub" fill="#C2410C">↓2 Down</text>
+<rect x="126.0" y="454.5" width="136.0" height="36.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="122.0" y="458.0" width="136.0" height="36.0" rx="5" fill="#FFFFFF" stroke="#8FA5BD" stroke-width="1.2"/>
+<text x="190.0" y="474.5" text-anchor="middle" font-size="11" class="sans-med" fill="#1D2C3D">Stage 1 · ×2</text>
+<text x="190.0" y="487.5" text-anchor="middle" font-size="9" class="mono-muted">H/4 · 96</text>
+<line x1="190" y1="452.5" x2="190" y2="419.0" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
+<rect x="137.0" y="374.0" width="122.0" height="34.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="133.0" y="377.5" width="122.0" height="34.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="129.0" y="381.0" width="122.0" height="34.0" rx="5" fill="#FFFFFF" stroke="#8FA5BD" stroke-width="1.2"/>
+<text x="190.0" y="396.5" text-anchor="middle" font-size="11" class="sans-med" fill="#1D2C3D">Stage 2 · ×2</text>
+<text x="190.0" y="409.5" text-anchor="middle" font-size="9" class="mono-muted">H/8 · 192</text>
+<line x1="190" y1="372.0" x2="190" y2="343.0" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
+<rect x="148.0" y="294.5" width="108.0" height="34.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="144.0" y="298.0" width="108.0" height="34.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="140.0" y="301.5" width="108.0" height="34.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="136.0" y="305.0" width="108.0" height="34.0" rx="5" fill="#FFFFFF" stroke="#8FA5BD" stroke-width="1.2"/>
+<text x="190.0" y="320.5" text-anchor="middle" font-size="11" class="sans-med" fill="#1D2C3D">Stage 3 · ×6</text>
+<text x="190.0" y="333.5" text-anchor="middle" font-size="9" class="mono-muted">H/16 · 384</text>
+<line x1="190" y1="292.5" x2="190" y2="268.0" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
+<rect x="155.0" y="221.5" width="94.0" height="32.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="151.0" y="225.0" width="94.0" height="32.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="147.0" y="228.5" width="94.0" height="32.0" rx="5" fill="#E6ECF2" stroke="#8FA5BD" stroke-width="0.95" stroke-opacity="0.72"/>
+<rect x="143.0" y="232.0" width="94.0" height="32.0" rx="5" fill="#FFFFFF" stroke="#8FA5BD" stroke-width="1.2"/>
+<text x="190.0" y="246.5" text-anchor="middle" font-size="11" class="sans-med" fill="#1D2C3D">Stage 4 · ×2</text>
+<text x="190.0" y="259.5" text-anchor="middle" font-size="9" class="mono-muted">H/32 · 768</text>
+<text x="200" y="440.0" font-size="9" class="sans-sub">Patch Merge</text>
 
-  <rect x="518" y="424" width="166" height="21" rx="5" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
-  <text x="601" y="438" text-anchor="middle" font-size="11" class="math" fill="#9A3412">
-    F<tspan dy="2.5" font-size="8">i</tspan><tspan dy="-2.5"> = λP</tspan><tspan dy="-3.5" font-size="7.5">i</tspan><tspan dx="-3" dy="6" font-size="7.5" class="math-rm">td</tspan><tspan dy="-2.5"> + (1−λ)P</tspan><tspan dy="-3.5" font-size="7.5">i</tspan><tspan dx="-3" dy="6" font-size="7.5" class="math-rm">bu</tspan>
+  <text x="472" y="196" text-anchor="middle" font-size="9.5" class="eyebrow" fill="#5E5D59">TOP-DOWN SEMANTIC</text>
+  <text x="736" y="196" text-anchor="middle" font-size="9.5" class="eyebrow" fill="#9E4A31">BOTTOM-UP ADAPTIVE</text>
+
+<path d="M 265.0 476.0 C 335.0 476.0, 335.0 476.0, 405.0 476.0" fill="none" stroke="#8C8A82" stroke-width="1.2" marker-end="url(#arrInk)"/>
+<path d="M 262.0 398.0 C 337.0 398.0, 337.0 412.0, 412.0 412.0" fill="none" stroke="#8C8A82" stroke-width="1.2" marker-end="url(#arrInk)"/>
+<path d="M 259.0 322.0 C 339.0 322.0, 339.0 348.0, 419.0 348.0" fill="none" stroke="#8C8A82" stroke-width="1.2" marker-end="url(#arrInk)"/>
+<path d="M 252.0 248.0 C 339.0 248.0, 339.0 286.0, 426.0 286.0" fill="none" stroke="#8C8A82" stroke-width="1.2" marker-end="url(#arrInk)"/>
+<text x="342" y="468" text-anchor="middle" font-size="9" class="mono-muted">1×1</text>
+<rect x="438.0" y="212.0" width="68.0" height="28.0" rx="6" fill="#FFFFFF" stroke="#B7C5D4" stroke-width="1.25"/>
+<text x="460.0" y="230.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#1E3448">P6</text>
+<text x="487.0" y="229.5" text-anchor="middle" font-size="8.8" class="mono-muted">H/64</text>
+<rect x="431.0" y="271.0" width="82.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#B7C5D4" stroke-width="1.25"/>
+<text x="460.0" y="290.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#1E3448">P5</text>
+<text x="487.0" y="289.5" text-anchor="middle" font-size="8.8" class="mono-muted">H/32</text>
+<rect x="424.0" y="333.0" width="96.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#B7C5D4" stroke-width="1.25"/>
+<text x="460.0" y="352.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#1E3448">P4</text>
+<text x="487.0" y="351.5" text-anchor="middle" font-size="8.8" class="mono-muted">H/16</text>
+<rect x="417.0" y="396.0" width="110.0" height="32.0" rx="6" fill="#FFFFFF" stroke="#B7C5D4" stroke-width="1.25"/>
+<text x="460.0" y="416.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#1E3448">P3</text>
+<text x="487.0" y="415.5" text-anchor="middle" font-size="8.8" class="mono-muted">H/8</text>
+<rect x="410.0" y="459.0" width="124.0" height="34.0" rx="6" fill="#FFFFFF" stroke="#B7C5D4" stroke-width="1.25"/>
+<text x="460.0" y="480.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#1E3448">P2</text>
+<text x="487.0" y="479.5" text-anchor="middle" font-size="8.8" class="mono-muted">H/4</text>
+<line x1="472" y1="271" x2="472" y2="244" stroke="#5E7790" stroke-width="1.25" marker-end="url(#arrSlate)"/>
+<text x="480" y="259.0" font-size="8.8" class="mono-muted">↓2</text>
+<line x1="472" y1="301.0" x2="472" y2="329.0" stroke="#3B5B7C" stroke-width="1.35" marker-end="url(#arrSlate)"/>
+<line x1="472" y1="363.0" x2="472" y2="392.0" stroke="#3B5B7C" stroke-width="1.35" marker-end="url(#arrSlate)"/>
+<line x1="472" y1="428.0" x2="472" y2="455.0" stroke="#3B5B7C" stroke-width="1.35" marker-end="url(#arrSlate)"/>
+<text x="480" y="383.0" font-size="8.8" class="mono-muted">↑2 Up</text>
+<rect x="702.0" y="212.0" width="68.0" height="28.0" rx="6" fill="#FBF3EF" stroke="#D99882" stroke-width="1.25"/>
+<text x="736" y="230.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#8C3B22">N6</text>
+<line x1="506.0" y1="226" x2="590.0" y2="226" stroke="#C86446" stroke-width="1.25"/>
+<line x1="614.0" y1="226" x2="698.0" y2="226" stroke="#C86446" stroke-width="1.25" marker-end="url(#arrClay)"/>
+<circle cx="602.0" cy="226" r="11" fill="#FFFFFF" stroke="#C86446" stroke-width="1.2"/>
+<text x="602.0" y="230.0" text-anchor="middle" font-size="11.5" class="math" fill="#B24E32">λ</text>
+<rect x="695.0" y="271.0" width="82.0" height="30.0" rx="6" fill="#FBF3EF" stroke="#D99882" stroke-width="1.25"/>
+<text x="736" y="290.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#8C3B22">N5</text>
+<line x1="513.0" y1="286" x2="590.0" y2="286" stroke="#C86446" stroke-width="1.25"/>
+<line x1="614.0" y1="286" x2="691.0" y2="286" stroke="#C86446" stroke-width="1.25" marker-end="url(#arrClay)"/>
+<circle cx="602.0" cy="286" r="11" fill="#FFFFFF" stroke="#C86446" stroke-width="1.2"/>
+<text x="602.0" y="290.0" text-anchor="middle" font-size="11.5" class="math" fill="#B24E32">λ</text>
+<rect x="688.0" y="333.0" width="96.0" height="30.0" rx="6" fill="#FBF3EF" stroke="#D99882" stroke-width="1.25"/>
+<text x="736" y="352.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#8C3B22">N4</text>
+<line x1="520.0" y1="348" x2="590.0" y2="348" stroke="#C86446" stroke-width="1.25"/>
+<line x1="614.0" y1="348" x2="684.0" y2="348" stroke="#C86446" stroke-width="1.25" marker-end="url(#arrClay)"/>
+<circle cx="602.0" cy="348" r="11" fill="#FFFFFF" stroke="#C86446" stroke-width="1.2"/>
+<text x="602.0" y="352.0" text-anchor="middle" font-size="11.5" class="math" fill="#B24E32">λ</text>
+<rect x="681.0" y="396.0" width="110.0" height="32.0" rx="6" fill="#FBF3EF" stroke="#D99882" stroke-width="1.25"/>
+<text x="736" y="416.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#8C3B22">N3</text>
+<line x1="527.0" y1="412" x2="590.0" y2="412" stroke="#C86446" stroke-width="1.25"/>
+<line x1="614.0" y1="412" x2="677.0" y2="412" stroke="#C86446" stroke-width="1.25" marker-end="url(#arrClay)"/>
+<circle cx="602.0" cy="412" r="11" fill="#FFFFFF" stroke="#C86446" stroke-width="1.2"/>
+<text x="602.0" y="416.0" text-anchor="middle" font-size="11.5" class="math" fill="#B24E32">λ</text>
+<rect x="674.0" y="459.0" width="124.0" height="34.0" rx="6" fill="#FBF3EF" stroke="#D99882" stroke-width="1.25"/>
+<text x="736" y="480.0" text-anchor="middle" font-size="11.5" class="sans-semi" fill="#8C3B22">N2</text>
+<line x1="534.0" y1="476" x2="590.0" y2="476" stroke="#C86446" stroke-width="1.25"/>
+<line x1="614.0" y1="476" x2="670.0" y2="476" stroke="#C86446" stroke-width="1.25" marker-end="url(#arrClay)"/>
+<circle cx="602.0" cy="476" r="11" fill="#FFFFFF" stroke="#C86446" stroke-width="1.2"/>
+<text x="602.0" y="480.0" text-anchor="middle" font-size="11.5" class="math" fill="#B24E32">λ</text>
+<line x1="736" y1="459.0" x2="736" y2="432.0" stroke="#C86446" stroke-width="1.35" marker-end="url(#arrClay)"/>
+<line x1="736" y1="396.0" x2="736" y2="367.0" stroke="#C86446" stroke-width="1.35" marker-end="url(#arrClay)"/>
+<line x1="736" y1="333.0" x2="736" y2="305.0" stroke="#C86446" stroke-width="1.35" marker-end="url(#arrClay)"/>
+<line x1="736" y1="271.0" x2="736" y2="244.0" stroke="#C86446" stroke-width="1.35" marker-end="url(#arrClay)"/>
+<text x="744" y="383.0" font-size="8.8" class="mono-muted" fill="#9E4A31">↓2 Down</text>
+
+  <rect x="498" y="502" width="212" height="22" rx="11" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="1"/>
+  <text x="604" y="517" text-anchor="middle" font-size="11.2" class="math" fill="#262523">
+    F<tspan dy="2.5" font-size="8">i</tspan><tspan dy="-2.5"> = λ</tspan><tspan dy="2.5" font-size="8">i</tspan><tspan dy="-2.5">P</tspan><tspan dy="-3.5" font-size="7.5">i</tspan><tspan dx="-3" dy="6" font-size="7.5" class="math-rm">td</tspan><tspan dy="-2.5"> + (1 − λ</tspan><tspan dy="2.5" font-size="8">i</tspan><tspan dy="-2.5">)P</tspan><tspan dy="-3.5" font-size="7.5">i</tspan><tspan dx="-3" dy="6" font-size="7.5" class="math-rm">bu</tspan>
   </text>
 
-<line x1="414" y1="422" x2="414" y2="504" stroke="#059669" stroke-width="1.9" marker-end="url(#arrowGreen)"/>
-<path d="M 254 412 C 312 442, 322 531, 368 531" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowGreen)"/>
-<rect x="372" y="508" width="86" height="46" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.4" filter="url(#cardShadow)"/>
-<text x="415.0" y="528" text-anchor="middle" font-size="11.5" class="title" fill="#064E3B">Proto1</text>
-<text x="415.0" y="544" text-anchor="middle" font-size="9.7" class="sub" fill="#047857">3× Conv3×3</text>
-<line x1="458" y1="531.0" x2="479" y2="531.0" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
-<rect x="482" y="508" width="112" height="46" rx="8" fill="#A7F3D0" stroke="#059669" stroke-width="1.4" filter="url(#cardShadow)"/>
-<text x="538.0" y="528" text-anchor="middle" font-size="11.5" class="title" fill="#064E3B">SCConv</text>
-<text x="538.0" y="544" text-anchor="middle" font-size="9.7" class="sub" fill="#047857">SRU + CRU</text>
-<line x1="594" y1="531.0" x2="603" y2="531.0" stroke="#059669" stroke-width="1.6"/>
-<line x1="617" y1="531.0" x2="623" y2="531.0" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
-<rect x="626" y="508" width="84" height="46" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.4" filter="url(#cardShadow)"/>
-<text x="668.0" y="528" text-anchor="middle" font-size="11.5" class="title" fill="#064E3B">Proto2</text>
-<text x="668.0" y="544" text-anchor="middle" font-size="9.7" class="sub" fill="#047857">Conv3×3+1×1</text>
-<line x1="710" y1="531.0" x2="729" y2="531.0" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
-<rect x="732" y="508" width="96" height="46" rx="8" fill="#A7F3D0" stroke="#059669" stroke-width="1.4" filter="url(#cardShadow)"/>
-<text x="780.0" y="528" text-anchor="middle" font-size="11.5" class="title" fill="#064E3B">DySample</text>
-<text x="780.0" y="544" text-anchor="middle" font-size="9.7" class="sub" fill="#047857">Adaptive ×2</text>
-<path d="M 458 515 L 470 515 L 470 499 L 610 499 L 610 521" fill="none" stroke="#047857" stroke-width="1.25" stroke-dasharray="3,2"/><circle cx="610" cy="531" r="7" fill="#FFFFFF" stroke="#059669" stroke-width="1.3"/><text x="610" y="534.8" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">+</text>
+<path d="M 426 493 L 426 596" fill="none" stroke="#C86446" stroke-width="1.4" marker-end="url(#arrClay)"/>
+<path d="M 262 482 L 344 482 Q 344 622, 376 622" fill="none" stroke="#8C8A82" stroke-width="1.15" stroke-dasharray="3,3" marker-end="url(#arrInk)"/>
+<rect x="380" y="600" width="92" height="46" rx="7" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.25"/>
+<text x="426.0" y="620" text-anchor="middle" font-size="11.2" class="sans-semi" fill="#141413">Proto1</text>
+<text x="426.0" y="636" text-anchor="middle" font-size="9.2" class="mono-muted">3× Conv3×3</text>
+<line x1="472" y1="623.0" x2="490" y2="623.0" stroke="#C86446" stroke-width="1.3" marker-end="url(#arrClay)"/>
+<rect x="494" y="600" width="112" height="46" rx="7" fill="#FFFFFF" stroke="#C86446" stroke-width="1.25"/>
+<text x="550.0" y="620" text-anchor="middle" font-size="11.2" class="sans-semi" fill="#9E4A31">SCConv</text>
+<text x="550.0" y="636" text-anchor="middle" font-size="9.2" class="mono-muted">SRU + CRU</text>
+<line x1="606" y1="623.0" x2="613" y2="623.0" stroke="#C86446" stroke-width="1.3"/>
+<line x1="627" y1="623.0" x2="634" y2="623.0" stroke="#C86446" stroke-width="1.3" marker-end="url(#arrClay)"/>
+<rect x="638" y="600" width="88" height="46" rx="7" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.25"/>
+<text x="682.0" y="620" text-anchor="middle" font-size="11.2" class="sans-semi" fill="#141413">Proto2</text>
+<text x="682.0" y="636" text-anchor="middle" font-size="9.2" class="mono-muted">Conv3×3+1×1</text>
+<line x1="726" y1="623.0" x2="740" y2="623.0" stroke="#3F7260" stroke-width="1.3" marker-end="url(#arrSage)"/>
+<rect x="744" y="600" width="92" height="46" rx="7" fill="#E8F0EC" stroke="#3F7260" stroke-width="1.25"/>
+<text x="790.0" y="620" text-anchor="middle" font-size="11.2" class="sans-semi" fill="#2A5445">DySample</text>
+<text x="790.0" y="636" text-anchor="middle" font-size="9.2" class="mono-muted">Adaptive ×2</text>
 
-  <path d="M 818 104 C 836 104, 834 238, 852 254 C 834 270, 836 404, 818 404"
-        fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round"/>
-  <line x1="852" y1="254" x2="914" y2="254" stroke="#7C3AED" stroke-width="1.9" marker-end="url(#arrowPurple)"/>
+  <path d="M 472 606 L 481 606 L 481 587 L 620 587 L 620 612" fill="none" stroke="#9E4A31" stroke-width="1.15" stroke-dasharray="3,2"/>
+  <circle cx="620" cy="623" r="7.5" fill="#FFFFFF" stroke="#C86446" stroke-width="1.2"/>
+  <text x="620" y="626.8" text-anchor="middle" font-size="11" class="sans-semi" fill="#C86446">+</text>
 
-  <!-- Shared Prediction Head Card -->
-  <rect x="918" y="194" width="154" height="120" rx="11" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.7" filter="url(#cardShadow)"/>
-  <rect x="918" y="194" width="154" height="30" rx="11" fill="#EDE9FE"/>
-  <rect x="918" y="212" width="154" height="12" fill="#EDE9FE"/>
-  <text x="995" y="214" text-anchor="middle" font-size="12.5" class="title" fill="#4C1D95">Prediction Head</text>
+<line x1="770.0" y1="226" x2="834" y2="226" stroke="#C86446" stroke-width="1.15" stroke-opacity="0.7"/>
+<line x1="777.0" y1="286" x2="834" y2="286" stroke="#C86446" stroke-width="1.15" stroke-opacity="0.7"/>
+<line x1="784.0" y1="348" x2="834" y2="348" stroke="#C86446" stroke-width="1.15" stroke-opacity="0.7"/>
+<line x1="791.0" y1="412" x2="834" y2="412" stroke="#C86446" stroke-width="1.15" stroke-opacity="0.7"/>
+<line x1="798.0" y1="476" x2="834" y2="476" stroke="#C86446" stroke-width="1.15" stroke-opacity="0.7"/>
+<line x1="834" y1="226" x2="834" y2="476" stroke="#C86446" stroke-width="1.4"/>
+<line x1="834" y1="348" x2="896" y2="348" stroke="#4A4945" stroke-width="1.4" marker-end="url(#arrInk)"/>
 
-  <rect x="932" y="232" width="126" height="21" rx="4" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="995" y="246.5" text-anchor="middle" font-size="10.5" class="label" fill="#5B21B6">Class Conf. (C)</text>
+  <rect x="900" y="280" width="164" height="136" rx="9" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.25"/>
+  <text x="982" y="302" text-anchor="middle" font-size="11.5" class="sans-semi">Prediction Head</text>
+  <line x1="914" y1="312" x2="1050" y2="312" stroke="#ECEAE2" stroke-width="1"/>
 
-  <rect x="932" y="258" width="126" height="21" rx="4" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="995" y="272.5" text-anchor="middle" font-size="10.5" class="label" fill="#5B21B6">BBox Offsets (4)</text>
+  <rect x="914" y="322" width="136" height="24" rx="5" fill="#F7F6F1" stroke="#E2DFD5" stroke-width="1"/>
+  <text x="982" y="338" text-anchor="middle" font-size="10.2" class="sans-med">Class Scores  (C)</text>
 
-  <rect x="932" y="284" width="126" height="21" rx="4" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
-  <text x="995" y="298.5" text-anchor="middle" font-size="10.5" class="label" fill="#5B21B6">Mask Coeff. (k=32)</text>
+  <rect x="914" y="352" width="136" height="24" rx="5" fill="#F7F6F1" stroke="#E2DFD5" stroke-width="1"/>
+  <text x="982" y="368" text-anchor="middle" font-size="10.2" class="sans-med">BBox Offsets  (4)</text>
 
-  <!-- Fast NMS Box -->
-  <rect x="945" y="346" width="100" height="32" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4" filter="url(#cardShadow)"/>
-  <text x="995" y="366" text-anchor="middle" font-size="11.5" class="title" fill="#5B21B6">Fast NMS</text>
-  <line x1="995" y1="314" x2="995" y2="342" stroke="#7C3AED" stroke-width="1.7" marker-end="url(#arrowPurple)"/>
+  <rect x="914" y="382" width="136" height="24" rx="5" fill="#F7EAE5" stroke="#DFAC9C" stroke-width="1"/>
+  <text x="982" y="398" text-anchor="middle" font-size="10.2" class="sans-med" fill="#9E4A31">Mask Coeff.  (k=32)</text>
 
-  <!-- Mask Coefficients Vector Pill -->
-  <rect x="912" y="402" width="166" height="38" rx="7" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.3"/>
-  <text x="995" y="417" text-anchor="middle" font-size="10.2" class="tag" fill="#5B21B6">Instance Coefficients c ∈ ℝᵏ</text>
-  <text x="995" y="432" text-anchor="middle" font-size="9.7" class="mono" fill="#6D28D9">[0.82, -0.31, …, 0.47]</text>
-  <line x1="995" y1="378" x2="995" y2="398" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrowPurple)"/>
+  <!-- Fast NMS -->
+  <line x1="982" y1="416" x2="982" y2="444" stroke="#4A4945" stroke-width="1.3" marker-end="url(#arrInk)"/>
+  <rect x="928" y="448" width="108" height="32" rx="7" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.2"/>
+  <text x="982" y="468" text-anchor="middle" font-size="11" class="sans-semi">Fast NMS</text>
 
-  <!-- Prototype Masks Stack from SCRPG -->
-  <line x1="828" y1="531" x2="884" y2="531" stroke="#059669" stroke-width="1.9" marker-end="url(#arrowGreen)"/>
-  <g transform="translate(889, 494)" filter="url(#cardShadow)">
-    <rect x="12" y="0" width="60" height="44" rx="4" fill="url(#protoGrad3)" stroke="#0F766E" stroke-width="1.1"/>
-    <rect x="6" y="6" width="60" height="44" rx="4" fill="url(#protoGrad2)" stroke="#0F766E" stroke-width="1.1"/>
-    <rect x="0" y="12" width="60" height="44" rx="4" fill="url(#protoGrad1)" stroke="#065F46" stroke-width="1.3"/>
-    <ellipse cx="18" cy="34" rx="6" ry="12" fill="#A7F3D0" fill-opacity="0.7"/>
-    <ellipse cx="34" cy="33" rx="7" ry="13" fill="#6EE7B7" fill-opacity="0.8"/>
-    <ellipse cx="48" cy="35" rx="5.5" ry="11" fill="#34D399" fill-opacity="0.65"/>
+  <!-- Instance Coefficients Vector -->
+  <line x1="982" y1="480" x2="982" y2="506" stroke="#C86446" stroke-width="1.3" marker-end="url(#arrClay)"/>
+  <rect x="900" y="510" width="164" height="38" rx="7" fill="#FFFFFF" stroke="#DFAC9C" stroke-width="1.2"/>
+  <text x="982" y="526" text-anchor="middle" font-size="9.5" class="mono-muted">Coefficients  c ∈ ℝ³²</text>
+  <text x="982" y="541" text-anchor="middle" font-size="9.5" class="mono" fill="#9E4A31">[0.82, -0.31, …, 0.47]</text>
+
+  <!-- Prototype Basis Stack from SCRPG -->
+  <line x1="836" y1="623" x2="896" y2="623" stroke="#3F7260" stroke-width="1.4" marker-end="url(#arrSage)"/>
+  <g transform="translate(902, 594)">
+    <rect x="12" y="0" width="58" height="42" rx="5" fill="url(#protoMap2)" fill-opacity="0.7" stroke="#3F7260" stroke-width="1"/>
+    <rect x="6" y="5" width="58" height="42" rx="5" fill="url(#protoMap1)" fill-opacity="0.82" stroke="#3F7260" stroke-width="1"/>
+    <rect x="0" y="10" width="58" height="42" rx="5" fill="url(#protoMap1)" stroke="#2A5445" stroke-width="1.2"/>
+    <path d="M 10 46 C 14 26, 26 24, 30 46 Z" fill="#FAF9F5" fill-opacity="0.32"/>
+    <path d="M 28 46 C 32 22, 46 22, 50 46 Z" fill="#FAF9F5" fill-opacity="0.45"/>
   </g>
-  <text x="925" y="561" text-anchor="middle" font-size="10.2" class="label" fill="#065F46">Prototypes P (k=32)</text>
+  <text x="937" y="661" text-anchor="middle" font-size="9.5" class="mono-muted">Prototypes P (k=32)</text>
 
-  <!-- Linear Combination Node (centered cleanly) -->
-  <circle cx="1058" cy="524" r="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.7" filter="url(#cardShadow)"/>
-  <text x="1058" y="529" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">⊗</text>
-  <text x="1058" y="558" text-anchor="middle" font-size="10.5" class="math">σ(P · c<tspan dy="-3" font-size="7.5" class="math-rm">T</tspan><tspan dy="3">)</tspan></text>
+  <!-- Linear Combination Node -->
+  <line x1="976" y1="623" x2="1044" y2="623" stroke="#3F7260" stroke-width="1.35" marker-end="url(#arrSage)"/>
+  <path d="M 982 548 L 982 574 L 1066 574 L 1066 599" fill="none" stroke="#C86446" stroke-width="1.35" marker-end="url(#arrClay)"/>
+  <circle cx="1066" cy="623" r="19" fill="#FFFFFF" stroke="#141413" stroke-width="1.4"/>
+  <text x="1066" y="628" text-anchor="middle" font-size="15.5" class="sans-semi">⊗</text>
+  <text x="1066" y="657" text-anchor="middle" font-size="10.5" class="math">σ(P · c<tspan dy="-3" font-size="7.5" class="math-rm">T</tspan><tspan dy="3">)</tspan></text>
 
-  <!-- Arrows into Linear Combination: clean elbow from Coefficients center (995) -> 1058 -->
-  <line x1="963" y1="524" x2="1034" y2="524" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
-  <path d="M 995 440 L 995 466 L 1058 466 L 1058 500" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+  <!-- Crop & Threshold -->
+  <line x1="1085" y1="623" x2="1126" y2="623" stroke="#4A4945" stroke-width="1.35" marker-end="url(#arrInk)"/>
+  <rect x="1130" y="601" width="114" height="44" rx="7" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.2"/>
+  <text x="1187" y="620" text-anchor="middle" font-size="11" class="sans-semi">Crop &amp; Thresh</text>
+  <text x="1187" y="635" text-anchor="middle" font-size="9.2" class="mono-muted">Binary Masks</text>
 
-  <!-- Crop & Threshold Box -->
-  <rect x="1116" y="501" width="112" height="46" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" filter="url(#cardShadow)"/>
-  <text x="1172" y="521" text-anchor="middle" font-size="11.5" class="title">Crop &amp; Thresh</text>
-  <text x="1172" y="537" text-anchor="middle" font-size="9.8" class="sub">Instance Masks</text>
-  <line x1="1078" y1="524" x2="1112" y2="524" stroke="#0F172A" stroke-width="1.7" marker-end="url(#arrowSlate)"/>
+  <!-- Connections to Final Editorial Output Card -->
+  <line x1="1064" y1="348" x2="1136" y2="348" stroke="#4A4945" stroke-width="1.35" marker-end="url(#arrInk)"/>
+  <path d="M 1244 623 L 1260 623 L 1260 452" fill="none" stroke="#4A4945" stroke-width="1.35" marker-end="url(#arrInk)"/>
 
-  <!-- Arrows to Final Output -->
-  <path d="M 1072 254 L 1136 254" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
-  <path d="M 1228 524 L 1255 524 L 1255 344" fill="none" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <!-- Final Editorial Instance Segmentation Output Card (Abstract topographic masks, zero stick figures!) -->
+  <g transform="translate(1142, 234)">
+    <rect x="0" y="0" width="232" height="212" rx="10" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.25"/>
+    <text x="16" y="22" font-size="9.2" class="eyebrow">INSTANCE OUTPUT</text>
 
-  <!-- Final Instance Segmentation Output Card (Zero badge overlap!) -->
-  <g transform="translate(1142, 168)" filter="url(#cardShadow)">
-    <rect x="0" y="0" width="194" height="170" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
-    <rect x="10" y="10" width="174" height="120" rx="6" fill="url(#sceneBg)" stroke="#94A3B8" stroke-width="1"/>
+    <!-- Visual Frame -->
+    <rect x="14" y="32" width="204" height="128" rx="6" fill="#F5F4EE" stroke="#E2DFD5" stroke-width="1"/>
 
-    <!-- Small object (Frisbee) clearly separated in top-right sky -->
-    <rect x="134" y="15" width="38" height="15" rx="2" fill="none" stroke="#D97706" stroke-width="1.3"/>
-    <ellipse cx="153" cy="22.5" rx="11" ry="3.6" fill="#F59E0B" fill-opacity="0.88"/>
+    <!-- Subtle grid ticks -->
+    <g stroke="#E6E3DA" stroke-width="0.7">
+      <line x1="65" y1="32" x2="65" y2="160"/><line x1="116" y1="32" x2="116" y2="160"/><line x1="167" y1="32" x2="167" y2="160"/>
+      <line x1="14" y1="74" x2="218" y2="74"/><line x1="14" y1="118" x2="218" y2="118"/>
+    </g>
 
-    <!-- Segmented Instance 1 (Blue) -->
-    <rect x="17" y="42" width="44" height="76" rx="2" fill="none" stroke="#2563EB" stroke-width="1.5"/>
-    <rect x="17" y="29" width="52" height="13" rx="2" fill="#2563EB"/>
-    <text x="43" y="38.2" text-anchor="middle" font-size="7.8" font-weight="600" font-family="Helvetica Neue, Arial, sans-serif" fill="#FFFFFF">person 0.96</text>
-    <circle cx="39" cy="56" r="8" fill="#3B82F6" fill-opacity="0.72"/>
-    <rect x="27" y="65" width="24" height="46" rx="7" fill="#3B82F6" fill-opacity="0.72"/>
+    <!-- Smooth Organic Instance Mask 1 (Slate) -->
+    <path d="M 26 148 C 26 102, 42 78, 56 80 C 70 82, 76 112, 74 148 Z" fill="#3B6EA5" fill-opacity="0.32" stroke="#3B6EA5" stroke-width="1.4"/>
+    <rect x="24" y="76" width="52" height="74" rx="2" fill="none" stroke="#3B6EA5" stroke-width="1.15" stroke-dasharray="3,2"/>
+    <rect x="24" y="62" width="58" height="14" rx="3" fill="#2D4F75"/>
+    <text x="53" y="72" text-anchor="middle" font-size="8.2" font-family="Menlo, monospace" fill="#FAF9F5">inst·1 0.96</text>
 
-    <!-- Segmented Instance 2 (Emerald) -->
-    <rect x="73" y="34" width="46" height="84" rx="2" fill="none" stroke="#059669" stroke-width="1.5"/>
-    <rect x="73" y="21" width="52" height="13" rx="2" fill="#059669"/>
-    <text x="99" y="30.2" text-anchor="middle" font-size="7.8" font-weight="600" font-family="Helvetica Neue, Arial, sans-serif" fill="#FFFFFF">person 0.94</text>
-    <circle cx="96" cy="49" r="9" fill="#10B981" fill-opacity="0.72"/>
-    <rect x="82" y="59" width="28" height="52" rx="8" fill="#10B981" fill-opacity="0.72"/>
+    <!-- Smooth Organic Instance Mask 2 (Terracotta) -->
+    <path d="M 78 150 C 82 88, 102 64, 120 68 C 138 72, 144 106, 140 150 Z" fill="#C86446" fill-opacity="0.32" stroke="#C86446" stroke-width="1.4"/>
+    <rect x="76" y="64" width="66" height="88" rx="2" fill="none" stroke="#C86446" stroke-width="1.15" stroke-dasharray="3,2"/>
+    <rect x="76" y="50" width="58" height="14" rx="3" fill="#B24E32"/>
+    <text x="105" y="60" text-anchor="middle" font-size="8.2" font-family="Menlo, monospace" fill="#FAF9F5">inst·2 0.94</text>
 
-    <!-- Segmented Instance 3 (Coral) -->
-    <rect x="129" y="48" width="46" height="70" rx="2" fill="none" stroke="#E11D48" stroke-width="1.5"/>
-    <rect x="126" y="35" width="52" height="13" rx="2" fill="#E11D48"/>
-    <text x="152" y="44.2" text-anchor="middle" font-size="7.8" font-weight="600" font-family="Helvetica Neue, Arial, sans-serif" fill="#FFFFFF">person 0.91</text>
-    <circle cx="152" cy="61" r="7.5" fill="#F43F5E" fill-opacity="0.72"/>
-    <rect x="141" y="69" width="22" height="42" rx="6" fill="#F43F5E" fill-opacity="0.72"/>
+    <!-- Smooth Organic Instance Mask 3 (Sage) -->
+    <path d="M 146 148 C 148 104, 166 86, 182 88 C 198 90, 204 114, 202 148 Z" fill="#3F7260" fill-opacity="0.34" stroke="#3F7260" stroke-width="1.4"/>
+    <rect x="144" y="84" width="60" height="66" rx="2" fill="none" stroke="#3F7260" stroke-width="1.15" stroke-dasharray="3,2"/>
+    <rect x="144" y="70" width="58" height="14" rx="3" fill="#2F594A"/>
+    <text x="173" y="80" text-anchor="middle" font-size="8.2" font-family="Menlo, monospace" fill="#FAF9F5">inst·3 0.91</text>
 
-    <text x="97" y="148" text-anchor="middle" font-size="11.5" class="title">Instance Segmentation</text>
-    <text x="97" y="162" text-anchor="middle" font-size="9.5" class="sub">32.3 Mask AP · 35.2 FPS (RTX 3090)</text>
+    <!-- Metric Footer -->
+    <text x="16" y="182" font-size="11.5" class="sans-semi">Real-Time Segmentation</text>
+    <text x="16" y="198" font-size="9.5" class="mono-muted">32.3 Mask AP  ·  35.2 FPS (RTX 3090)</text>
   </g>
 
-  <!-- ===================== LEGEND BAR ===================== -->
-  <rect x="26" y="586" width="1328" height="44" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
-  <g transform="translate(64, 601)">
-    <rect x="0" y="0" width="22" height="14" rx="3" fill="#1D4ED8"/>
-    <text x="30" y="11" font-size="11.5" class="label">Linear Embedding</text>
+  <!-- ==================== EDITORIAL FOOTER LEGEND ==================== -->
+  <line x1="44" y1="690" x2="{W - 44}" y2="690" stroke="#E2DFD5" stroke-width="1"/>
+  <g transform="translate(44, 706)">
+    <rect x="0" y="0" width="14" height="10" rx="2.5" fill="#FFFFFF" stroke="#8FA5BD" stroke-width="1.2"/>
+    <text x="22" y="9" font-size="10.8" class="sans-sub">Swin-Tiny &amp; Top-Down Pyramid</text>
 
-    <rect x="176" y="0" width="22" height="14" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
-    <text x="206" y="11" font-size="11.5" class="label">Swin Transformer Block</text>
+    <rect x="234" y="0" width="14" height="10" rx="2.5" fill="#FBF3EF" stroke="#C86446" stroke-width="1.2"/>
+    <text x="256" y="9" font-size="10.8" class="sans-sub">Adaptive Sim-BFF &amp; SCConv (Core Contributions)</text>
 
-    <rect x="386" y="0" width="22" height="14" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
-    <text x="416" y="11" font-size="11.5" class="label">Top-Down Pyramid (P₆–P₂)</text>
+    <rect x="576" y="0" width="14" height="10" rx="2.5" fill="#E8F0EC" stroke="#3F7260" stroke-width="1.2"/>
+    <text x="598" y="9" font-size="10.8" class="sans-sub">DySample &amp; Prototype Basis Masks</text>
 
-    <rect x="614" y="0" width="22" height="14" rx="3" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
-    <text x="644" y="11" font-size="11.5" class="label">Bottom-Up Adaptive Fusion (N₂–N₆)</text>
-
-    <rect x="892" y="0" width="22" height="14" rx="3" fill="#D1FAE5" stroke="#059669" stroke-width="1.3"/>
-    <text x="922" y="11" font-size="11.5" class="label">SCRPG Prototype Branch</text>
-
-    <rect x="1106" y="0" width="22" height="14" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.3"/>
-    <text x="1136" y="11" font-size="11.5" class="label">Prediction &amp; Assembly</text>
+    <text x="1352" y="9" text-anchor="end" font-size="9.8" class="mono-muted">Fig. 1 · SCProtoNet Framework</text>
   </g>
 </svg>
