@@ -11,13 +11,22 @@ Design language inspired by Anthropic Research, OpenAI Technical Reports, and De
     Menlo uppercase tracked eyebrows & tensor shapes, STIX Two Math equations.
 """
 
+import base64
 from pathlib import Path
 import shutil
 import subprocess
 
 
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+SAMPLES_DIR = ASSETS_DIR / "samples"
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def img_data_uri(path: Path) -> str:
+    """Encode local PNG/JPG as an embedded base64 data URI for portable SVG/PDF rendering."""
+    mime = "image/jpeg" if path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+    b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{b64}"
 
 
 def render_svg(svg_path: Path, scale: float = 3.0) -> None:
@@ -136,6 +145,12 @@ def build_architecture_svg() -> str:
       <stop offset="60%" stop-color="#5B8FA3"/>
       <stop offset="100%" stop-color="#96BEB0"/>
     </linearGradient>
+
+    <clipPath id="clipInput"><rect x="0" y="0" width="184" height="68" rx="6"/></clipPath>
+    <clipPath id="clipOut"><rect x="14" y="32" width="204" height="142" rx="6"/></clipPath>
+    <clipPath id="clipP1"><rect x="0" y="10" width="58" height="44" rx="4.5"/></clipPath>
+    <clipPath id="clipP2"><rect x="6" y="5" width="58" height="44" rx="4.5"/></clipPath>
+    <clipPath id="clipP3"><rect x="12" y="0" width="58" height="44" rx="4.5"/></clipPath>
   </defs>
 
   <!-- Warm Alabaster Canvas -->
@@ -170,31 +185,33 @@ def build_architecture_svg() -> str:
 ''']
 
     # ==================== PANEL 01: INPUT + SWIN-TINY ====================
-    # Minimalist geometric Input Image with Patch Grid (no cartoons!)
+    in_uri = img_data_uri(SAMPLES_DIR / "input_frisbee.png")
+    out_uri = img_data_uri(SAMPLES_DIR / "output_frisbee.png")
+    p1_uri = img_data_uri(SAMPLES_DIR / "proto_1.png")
+    p2_uri = img_data_uri(SAMPLES_DIR / "proto_2.png")
+    p3_uri = img_data_uri(SAMPLES_DIR / "proto_3.png")
+
+    # Real Input Photo with crisp 4x4 Patch Partition grid overlay
     parts.append(f'''
-  <!-- Input Patch Grid Visual -->
-  <g transform="translate(88, 580)">
-    <rect x="0" y="0" width="204" height="58" rx="7" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.1"/>
-    <!-- Subtle tonal scene blocks inside patch grid -->
-    <path d="M 14 52 C 18 24, 52 20, 62 52 Z" fill="#DDE5ED"/>
-    <path d="M 56 52 C 66 14, 118 12, 130 52 Z" fill="#E8D8D0"/>
-    <path d="M 122 52 C 132 22, 174 22, 186 52 Z" fill="#D9E6DF"/>
-    <!-- Clean 4x4 patch partition hairlines -->
-    <g stroke="#FAF9F5" stroke-width="1">
-      <line x1="34" y1="0" x2="34" y2="58"/><line x1="68" y1="0" x2="68" y2="58"/>
-      <line x1="102" y1="0" x2="102" y2="58"/><line x1="136" y1="0" x2="136" y2="58"/>
-      <line x1="170" y1="0" x2="170" y2="58"/>
-      <line x1="0" y1="19.3" x2="204" y2="19.3"/><line x1="0" y1="38.6" x2="204" y2="38.6"/>
+  <!-- Real Input Image with Patch Partition Overlay -->
+  <g transform="translate(98, 572)">
+    <image href="{in_uri}" x="0" y="0" width="184" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipInput)"/>
+    <!-- Crisp 4x4 patch partition hairlines -->
+    <g stroke="#FAF9F5" stroke-opacity="0.72" stroke-width="0.9">
+      <line x1="30.7" y1="0" x2="30.7" y2="68"/><line x1="61.3" y1="0" x2="61.3" y2="68"/>
+      <line x1="92.0" y1="0" x2="92.0" y2="68"/><line x1="122.7" y1="0" x2="122.7" y2="68"/>
+      <line x1="153.3" y1="0" x2="153.3" y2="68"/>
+      <line x1="0" y1="22.7" x2="184" y2="22.7"/><line x1="0" y1="45.3" x2="184" y2="45.3"/>
     </g>
-    <rect x="0" y="0" width="204" height="58" rx="7" fill="none" stroke="#CFCBC0" stroke-width="1.1"/>
+    <rect x="0" y="0" width="184" height="68" rx="6" fill="none" stroke="#8C8A82" stroke-width="1.15"/>
   </g>
-  <text x="{x_bb}" y="655" text-anchor="middle" font-size="10" class="mono-muted">Input Image  [3, H, W]  ·  4×4 Patches</text>
+  <text x="{x_bb}" y="656" text-anchor="middle" font-size="10" class="mono-muted">Input Image  [3, H, W]  ·  4×4 Patches</text>
 
   <!-- Linear Embedding Pill -->
-  <rect x="112" y="534" width="156" height="24" rx="5" fill="#2D3A4B"/>
-  <text x="{x_bb}" y="550" text-anchor="middle" font-size="10.5" font-weight="500" font-family="Helvetica Neue, Arial, sans-serif" fill="#FAF9F5">Linear Embedding (C=96)</text>
-  <line x1="{x_bb}" y1="580" x2="{x_bb}" y2="562" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
-  <line x1="{x_bb}" y1="534" x2="{x_bb}" y2="500" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
+  <rect x="112" y="528" width="156" height="24" rx="5" fill="#2D3A4B"/>
+  <text x="{x_bb}" y="544" text-anchor="middle" font-size="10.5" font-weight="500" font-family="Helvetica Neue, Arial, sans-serif" fill="#FAF9F5">Linear Embedding (C=96)</text>
+  <line x1="{x_bb}" y1="572" x2="{x_bb}" y2="556" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
+  <line x1="{x_bb}" y1="528" x2="{x_bb}" y2="500" stroke="#3B5B7C" stroke-width="1.3" marker-end="url(#arrSlate)"/>
 ''')
 
     # 4 Swin-Tiny hierarchical stages
@@ -365,8 +382,8 @@ def build_architecture_svg() -> str:
     parts.append(f'<line x1="{rail_x}" y1="{ys[0]}" x2="{rail_x}" y2="{ys[4]}" stroke="#C86446" stroke-width="1.4"/>')
     parts.append(f'<line x1="{rail_x}" y1="348" x2="896" y2="348" stroke="#4A4945" stroke-width="1.4" marker-end="url(#arrInk)"/>')
 
-    # Shared Prediction Head Card
-    parts.append('''
+    # Shared Prediction Head Card & Real Prototypes + Real Segmented Output
+    parts.append(f'''
   <rect x="900" y="280" width="164" height="136" rx="9" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.25"/>
   <text x="982" y="302" text-anchor="middle" font-size="11.5" class="sans-semi">Prediction Head</text>
   <line x1="914" y1="312" x2="1050" y2="312" stroke="#ECEAE2" stroke-width="1"/>
@@ -391,14 +408,15 @@ def build_architecture_svg() -> str:
   <text x="982" y="526" text-anchor="middle" font-size="9.5" class="mono-muted">Coefficients  c ∈ ℝ³²</text>
   <text x="982" y="541" text-anchor="middle" font-size="9.5" class="mono" fill="#9E4A31">[0.82, -0.31, …, 0.47]</text>
 
-  <!-- Prototype Basis Stack from SCRPG -->
+  <!-- Real SCRPG Prototype Activation Stack -->
   <line x1="836" y1="623" x2="896" y2="623" stroke="#3F7260" stroke-width="1.4" marker-end="url(#arrSage)"/>
-  <g transform="translate(902, 594)">
-    <rect x="12" y="0" width="58" height="42" rx="5" fill="url(#protoMap2)" fill-opacity="0.7" stroke="#3F7260" stroke-width="1"/>
-    <rect x="6" y="5" width="58" height="42" rx="5" fill="url(#protoMap1)" fill-opacity="0.82" stroke="#3F7260" stroke-width="1"/>
-    <rect x="0" y="10" width="58" height="42" rx="5" fill="url(#protoMap1)" stroke="#2A5445" stroke-width="1.2"/>
-    <path d="M 10 46 C 14 26, 26 24, 30 46 Z" fill="#FAF9F5" fill-opacity="0.32"/>
-    <path d="M 28 46 C 32 22, 46 22, 50 46 Z" fill="#FAF9F5" fill-opacity="0.45"/>
+  <g transform="translate(902, 592)">
+    <image href="{p3_uri}" x="12" y="0" width="58" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipP3)"/>
+    <rect x="12" y="0" width="58" height="44" rx="4.5" fill="none" stroke="#3F7260" stroke-width="1"/>
+    <image href="{p2_uri}" x="6" y="5" width="58" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipP2)"/>
+    <rect x="6" y="5" width="58" height="44" rx="4.5" fill="none" stroke="#3F7260" stroke-width="1"/>
+    <image href="{p1_uri}" x="0" y="10" width="58" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipP1)"/>
+    <rect x="0" y="10" width="58" height="44" rx="4.5" fill="none" stroke="#2A5445" stroke-width="1.25"/>
   </g>
   <text x="937" y="661" text-anchor="middle" font-size="9.5" class="mono-muted">Prototypes P (k=32)</text>
 
@@ -415,45 +433,20 @@ def build_architecture_svg() -> str:
   <text x="1187" y="620" text-anchor="middle" font-size="11" class="sans-semi">Crop &amp; Thresh</text>
   <text x="1187" y="635" text-anchor="middle" font-size="9.2" class="mono-muted">Binary Masks</text>
 
-  <!-- Connections to Final Editorial Output Card -->
+  <!-- Connections to Final Real Output Card -->
   <line x1="1064" y1="348" x2="1136" y2="348" stroke="#4A4945" stroke-width="1.35" marker-end="url(#arrInk)"/>
-  <path d="M 1244 623 L 1260 623 L 1260 452" fill="none" stroke="#4A4945" stroke-width="1.35" marker-end="url(#arrInk)"/>
+  <path d="M 1244 623 L 1260 623 L 1260 462" fill="none" stroke="#4A4945" stroke-width="1.35" marker-end="url(#arrInk)"/>
 
-  <!-- Final Editorial Instance Segmentation Output Card (Abstract topographic masks, zero stick figures!) -->
-  <g transform="translate(1142, 234)">
-    <rect x="0" y="0" width="232" height="212" rx="10" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.25"/>
-    <text x="16" y="22" font-size="9.2" class="eyebrow">INSTANCE OUTPUT</text>
+  <!-- Final Editorial Instance Segmentation Output Card (REAL SCProtoNet Output!) -->
+  <g transform="translate(1142, 224)">
+    <rect x="0" y="0" width="232" height="232" rx="10" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="1.25"/>
+    <text x="16" y="22" font-size="9.2" class="eyebrow">INSTANCE OUTPUT · COCO</text>
 
-    <!-- Visual Frame -->
-    <rect x="14" y="32" width="204" height="128" rx="6" fill="#F5F4EE" stroke="#E2DFD5" stroke-width="1"/>
+    <image href="{out_uri}" x="14" y="32" width="204" height="142" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipOut)"/>
+    <rect x="14" y="32" width="204" height="142" rx="6" fill="none" stroke="#CFCBC0" stroke-width="1.1"/>
 
-    <!-- Subtle grid ticks -->
-    <g stroke="#E6E3DA" stroke-width="0.7">
-      <line x1="65" y1="32" x2="65" y2="160"/><line x1="116" y1="32" x2="116" y2="160"/><line x1="167" y1="32" x2="167" y2="160"/>
-      <line x1="14" y1="74" x2="218" y2="74"/><line x1="14" y1="118" x2="218" y2="118"/>
-    </g>
-
-    <!-- Smooth Organic Instance Mask 1 (Slate) -->
-    <path d="M 26 148 C 26 102, 42 78, 56 80 C 70 82, 76 112, 74 148 Z" fill="#3B6EA5" fill-opacity="0.32" stroke="#3B6EA5" stroke-width="1.4"/>
-    <rect x="24" y="76" width="52" height="74" rx="2" fill="none" stroke="#3B6EA5" stroke-width="1.15" stroke-dasharray="3,2"/>
-    <rect x="24" y="62" width="58" height="14" rx="3" fill="#2D4F75"/>
-    <text x="53" y="72" text-anchor="middle" font-size="8.2" font-family="Menlo, monospace" fill="#FAF9F5">inst·1 0.96</text>
-
-    <!-- Smooth Organic Instance Mask 2 (Terracotta) -->
-    <path d="M 78 150 C 82 88, 102 64, 120 68 C 138 72, 144 106, 140 150 Z" fill="#C86446" fill-opacity="0.32" stroke="#C86446" stroke-width="1.4"/>
-    <rect x="76" y="64" width="66" height="88" rx="2" fill="none" stroke="#C86446" stroke-width="1.15" stroke-dasharray="3,2"/>
-    <rect x="76" y="50" width="58" height="14" rx="3" fill="#B24E32"/>
-    <text x="105" y="60" text-anchor="middle" font-size="8.2" font-family="Menlo, monospace" fill="#FAF9F5">inst·2 0.94</text>
-
-    <!-- Smooth Organic Instance Mask 3 (Sage) -->
-    <path d="M 146 148 C 148 104, 166 86, 182 88 C 198 90, 204 114, 202 148 Z" fill="#3F7260" fill-opacity="0.34" stroke="#3F7260" stroke-width="1.4"/>
-    <rect x="144" y="84" width="60" height="66" rx="2" fill="none" stroke="#3F7260" stroke-width="1.15" stroke-dasharray="3,2"/>
-    <rect x="144" y="70" width="58" height="14" rx="3" fill="#2F594A"/>
-    <text x="173" y="80" text-anchor="middle" font-size="8.2" font-family="Menlo, monospace" fill="#FAF9F5">inst·3 0.91</text>
-
-    <!-- Metric Footer -->
-    <text x="16" y="182" font-size="11.5" class="sans-semi">Real-Time Segmentation</text>
-    <text x="16" y="198" font-size="9.5" class="mono-muted">32.3 Mask AP  ·  35.2 FPS (RTX 3090)</text>
+    <text x="16" y="196" font-size="11.5" class="sans-semi">Real-Time Segmentation</text>
+    <text x="16" y="213" font-size="9.5" class="mono-muted">32.3 Mask AP  ·  35.2 FPS (RTX 3090)</text>
   </g>
 
   <!-- ==================== EDITORIAL FOOTER LEGEND ==================== -->

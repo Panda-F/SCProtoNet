@@ -14,6 +14,7 @@ from scprotonet.config import SCProtoNetConfig
 MODEL_CARD_TEMPLATE = """---
 license: mit
 library_name: pytorch
+pipeline_tag: image-segmentation
 tags:
   - instance-segmentation
   - real-time-segmentation
@@ -29,25 +30,64 @@ metrics:
 
 # SCProtoNet: Spatial and Channel Reconstruction Prototype Network for Real-Time Instance Segmentation
 
-Official pretrained weights for **SCProtoNet** (*IJCNN 2025*), a real-time instance segmentation framework combining a **Swin Transformer Tiny** backbone, **Simplified Bi-directional Feature Fusion (Sim-BFF)**, and **Spatial and Channel Reconstruction Prototype Generation (SCRPG)**.
+Official PyTorch model repository for **SCProtoNet** (*IEEE IJCNN 2025*), a single-stage real-time instance segmentation framework achieving **32.3 Mask AP** on COCO at **35.2 FPS** (NVIDIA RTX 3090) and **16.5 FPS** (Jetson AGX Xavier).
 
-- **Paper (IEEE / IJCNN 2025)**: DOI [`10.1109/IJCNN64981.2025.11228872`](https://doi.org/10.1109/IJCNN64981.2025.11228872)
-- **Code Repository**: [Panda-F/SCProtoNet](https://github.com/Panda-F/SCProtoNet)
+- **Paper (IEEE IJCNN 2025)**: DOI [`10.1109/IJCNN64981.2025.11228872`](https://doi.org/10.1109/IJCNN64981.2025.11228872)
+- **GitHub Repository**: [`Panda-F/SCProtoNet`](https://github.com/Panda-F/SCProtoNet)
 - **Authors**: Zhou Fang, Hai Huang, Hong Chen, Shan Yue, Zhenqi Tang (Beijing University of Posts and Telecommunications)
 
-## Model Summary
+![SCProtoNet Qualitative Segmentation Results on COCO](coco_results.png)
 
-| Model | Backbone | Resolution | COCO Mask AP | AP50 | AP75 | FPS (RTX 3090) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **SCProtoNet** | Swin-Tiny | 544×544 / 800×1333 | **32.3** | **53.4** | **34.7** | **35.2** |
+## Model Overview
 
-### Key Architectural Components
-1. **SCRPG (Spatial & Channel Reconstruction Prototype Generation)**: Integrates Spatial Reconstruction Unit (SRU), Channel Reconstruction Unit (CRU), and content-aware dynamic upsampling (`DySample`) to eliminate spatial/channel redundancy and sharpen instance mask boundaries.
-2. **Sim-BFF (Simplified Bi-directional Feature Fusion)**: Adaptively balances top-down semantic propagation and bottom-up spatial detail preservation via learnable per-level fusion weights $\\lambda_i$.
-3. **Swin Transformer Tiny Backbone**: Hierarchical shifted-window self-attention with linear computational scaling.
+SCProtoNet resolves the accuracy–efficiency trade-off in real-time instance segmentation by coupling three lightweight components:
+
+1. **Swin Transformer Tiny Backbone** — Hierarchical shifted-window self-attention capturing local geometry and global context with linear complexity.
+2. **Simplified Bi-directional Feature Fusion (Sim-BFF)** — Adaptively balances top-down semantic propagation ($P_6 \\to P_2$) and bottom-up spatial detail enhancement ($N_2 \\to N_6$) via learnable per-level weights $\\lambda_i$.
+3. **Spatial & Channel Reconstruction Prototype Generation (SCRPG)** — Suppresses spatial and channel feature redundancy through **SCConv (SRU + CRU)** with an identity residual skip, followed by content-aware dynamic upsampling (**DySample**) for sharp instance boundaries.
+
+![SCProtoNet Architecture Overview](architecture.png)
+
+### SCRPG Module & Learned 32-Channel Prototypes
+
+![SCRPG Module Anatomy](scrpg_module.png)
+
+![Learned 32-Channel SCRPG Prototype Maps](prototype_vis.jpg)
+
+## Benchmark Performance
+
+![Speed vs Accuracy Frontier on COCO val2017](efficiency_tradeoff.png)
+
+### COCO val2017 (Table I)
+
+| Model | Mask AP | AP50 | AP75 | FPS (RTX 3090) |
+| :--- | :---: | :---: | :---: | :---: |
+| YOLACT | 29.8 | 49.2 | 31.0 | 33.5 |
+| CondInst | 31.6 | 51.1 | 33.9 | 27.8 |
+| BlendMask | 31.6 | 52.3 | 34.1 | 18.6 |
+| MaskFormer | 37.5 | 58.9 | 41.0 | 11.4 |
+| Max-DeepLab | 40.3 | 62.5 | 44.1 | 10.5 |
+| **SCProtoNet (Ours)** | **32.3** | **53.4** | **34.7** | **35.2** |
+
+### Cross-Dataset Generalization (Table II)
+
+| Model | Cityscapes (AP) | LVIS (AP) | ADE20K (AP) | FPS |
+| :--- | :---: | :---: | :---: | :---: |
+| Mask R-CNN | 33.1 | 26.5 | 37.2 | 14.8 |
+| DETR | 35.0 | 28.1 | 39.8 | 15.3 |
+| Swin-T Mask | 38.5 | 30.2 | 41.2 | 15.3 |
+| **SCProtoNet (Ours)** | **36.8** | **29.4** | **39.1** | **35.2** |
 
 ## Quick Start
 
+### Install
+```bash
+git clone https://github.com/Panda-F/SCProtoNet.git
+cd SCProtoNet
+pip install -e .
+```
+
+### Python API
 ```python
 import torch
 from scprotonet import SCProtoNet
@@ -59,13 +99,19 @@ model = SCProtoNet.from_pretrained(
 )
 ```
 
-Or via CLI:
+### CLI Inference & Prototype Visualization
 ```bash
-git clone https://github.com/Panda-F/SCProtoNet.git
-cd SCProtoNet
-pip install -e .
-python predict.py --hf-repo {repo_id} --source demo.jpg --output out.jpg --save-prototypes
+python predict.py \\
+  --hf-repo {repo_id} \\
+  --source demo.jpg \\
+  --output outputs/result.jpg \\
+  --save-prototypes
 ```
+
+## Intended Use & Limitations
+
+- **Intended Use**: Real-time instance segmentation for autonomous driving, robotics, AR/VR occlusion handling, and edge deployment (16.5 FPS on Jetson AGX Xavier).
+- **Limitations**: Under extreme heavy occlusion or very low-contrast boundaries, single-stage prototype masks may show minor boundary artifacts compared to heavier query-based transformers.
 
 ## Citation
 
@@ -96,7 +142,6 @@ def export_for_hub(
 
     ckpt = torch.load(str(checkpoint_path), map_location="cpu", weights_only=False)
     state_dict = ckpt.get("model", ckpt.get("state_dict", ckpt))
-    # Strip auxiliary training-only semantic conv if desired? Keep full weights for reproducibility
     clean_sd = {k.replace("module.", ""): v.contiguous().cpu() for k, v in state_dict.items()}
 
     pth_out = export_path / f"{weight_stem}.pth"
