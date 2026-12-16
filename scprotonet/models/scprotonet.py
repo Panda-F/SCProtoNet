@@ -206,9 +206,16 @@ class SCProtoNet(nn.Module):
 
         if self.training and box_classes is not None and masks_gt is not None:
             seg_pred = self.semantic_seg_conv(proto_feat) if self.semantic_seg_conv is not None else None
-            return self.compute_loss(
-                class_pred, box_pred, coef_pred, proto_out, seg_pred, box_classes, masks_gt
-            )
+            with torch.amp.autocast(device_type=images.device.type, enabled=False):
+                return self.compute_loss(
+                    class_pred.float(),
+                    box_pred.float(),
+                    coef_pred.float(),
+                    proto_out.float(),
+                    seg_pred.float() if seg_pred is not None else None,
+                    box_classes,
+                    masks_gt,
+                )
 
         class_prob = F.softmax(class_pred, dim=-1)
         return class_prob, box_pred, coef_pred, proto_out
