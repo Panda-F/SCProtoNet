@@ -1,0 +1,58 @@
+# SCProtoNet-704 (High-Resolution Paper-Matched Real-Time Variant)
+# Swin-Tiny + Sim-BFF (Adaptive) + SCRPG (SCConv + DySample, 176x176 prototypes)
+# Fine-tuned from converged 544x544 checkpoint with Boundary Refinement Loss + Multi-Scale Expand + EMA
+name: scprotonet_swin_t_704_coco
+
+backbone: swin_tiny
+pretrained_backbone: true
+drop_path_rate: 0.2
+fpn_channels: 256
+fusion_mode: adaptive
+use_c2_for_proto: true
+use_scconv: true
+use_dysample: true
+dysample_groups: 4
+num_prototypes: 32
+use_semantic_loss: true
+
+img_size: 704
+strides: [8, 16, 32, 64, 128]
+base_scales: [24, 48, 96, 192, 384]
+aspect_ratios: [1.0, 0.5, 2.0]
+
+dataset: coco
+data_root: data/coco2017
+train_images: train2017
+train_ann: annotations/instances_train2017.json
+val_images: val2017
+val_ann: annotations/instances_val2017.json
+
+epochs: 16
+batch_size: 12
+num_workers: 8
+lr: 0.00005
+backbone_lr_mult: 0.5
+weight_decay: 0.05
+warmup_epochs: 1.0
+use_amp: true
+use_ema: true
+ema_decay: 0.9995
+multi_scale_expand: true
+grad_clip_norm: 10.0
+
+pos_iou_thresh: 0.5
+neg_iou_thresh: 0.4
+conf_alpha: 1.0
+bbox_alpha: 1.5
+mask_alpha: 6.125
+dice_alpha: 1.0
+boundary_alpha: 0.5
+semantic_alpha: 1.0
+masks_to_train: 100
+
+nms_score_thresh: 0.05
+nms_iou_thresh: 0.5
+top_k: 200
+max_detections: 100
+traditional_nms: true
+visual_thresh: 0.3

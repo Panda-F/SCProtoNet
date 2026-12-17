@@ -12,6 +12,7 @@ Multi-GPU (DDP):
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime
 import json
 import math
@@ -32,6 +33,28 @@ from scprotonet.data import COCODetection, train_collate
 from scprotonet.models import SCProtoNet
 
 
+class ModelEMA:
+    """Exponential Moving Average of model weights (zero inference overhead)."""
+
+    def __init__(self, model: torch.nn.Module, decay: float = 0.9995) -> None:
+        self.ema = copy.deepcopy(model).eval()
+        self.decay = decay
+        self.updates = 0
+        for p in self.ema.parameters():
+            p.requires_grad_(False)
+
+    @torch.no_grad()
+    def update(self, model: torch.nn.Module) -> None:
+        self.updates += 1
+        d = self.decay * (1.0 - math.exp(-self.updates / 2000.0))
+        msd = model.state_dict()
+        for k, v in self.ema.state_dict().items():
+            if v.dtype.is_floating_point:
+                v.mul_(d).add_(msd[k].detach(), alpha=1.0 - d)
+            else:
+                v.copy_(msd[k])
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="SCProtoNet Training")
     p.add_argument("--config", type=str, default="configs/scprotonet_swin_t_coco.yaml")
@@ -42,9 +65,12 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--img-size", type=int, default=None)
     p.add_argument("--lr", type=float, default=None)
     p.add_argument("--num-workers", type=int, default=None)
-    p.add_argument("--resume", type=str, default=None, help="Path to checkpoint to resume.")
+    p.add_argument("--resume", type=str, default=None, help="Path to checkpoint to resume training state.")
+    p.add_argument("--init-weights", type=str, default=None, help="Load pretrained SCProtoNet weights for fine-tuning (fresh schedule).")
     p.add_argument("--backbone-weight", type=str, default=None, help="Optional local pretrained backbone.")
     p.add_argument("--no-amp", action="store_true", help="Disable mixed precision.")
+    p.add_argument("--no-ema", action="store_true", help="Disable Model EMA.")
+    p.add_argument("--traditional-nms", action="store_true", help="Use per-class torchvision NMS during eval.")
     p.add_argument("--val-every", type=int, default=2, help="Run COCO val every N epochs.")
     p.add_argument("--val-max-images", type=int, default=-1, help="Limit val images for quick checks.")
     p.add_argument("--max-steps", type=int, default=-1, help="Optional cap on training steps for debugging.")
@@ -127,6 +153,10 @@ def main() -> None:
         cfg.backbone_weight = args.backbone_weight
     if args.no_amp:
         cfg.use_amp = False
+    if args.no_ema:
+        cfg.use_ema = False
+    if args.traditional_nms:
+        cfg.traditional_nms = True
 
     out_dir = Path(args.output_dir)
     if is_main:
@@ -145,16 +175,23 @@ def main() -> None:
         best_mask_ap = ckpt.get("best_mask_ap", 0.0)
         if is_main:
             print(f"[Resume] Loaded {args.resume} (epoch={start_epoch}, best_mask_ap={best_mask_ap:.2f})")
+    elif args.init_weights:
+        model.load_weights(args.init_weights, strict=False)
+        if is_main:
+            print(f"[FineTune] Initialized SCProtoNet weights from {args.init_weights}")
     elif cfg.pretrained_backbone:
         model.init_backbone(cfg.backbone_weight)
 
     model.to(device)
+    ema = ModelEMA(model, decay=cfg.ema_decay) if (cfg.use_ema and is_main) else None
     optimizer = build_optimizer(model, cfg)
     base_lrs = [pg["lr"] for pg in optimizer.param_groups]
     scaler = torch.amp.GradScaler("cuda", enabled=(cfg.use_amp and device.type == "cuda"))
 
     if args.resume and "optimizer" in ckpt:
         optimizer.load_state_dict(ckpt["optimizer"])
+    if args.resume and ema is not None and "ema" in ckpt:
+        ema.ema.load_state_dict(ckpt["ema"], strict=False)
 
     if is_ddp:
         model = DDP(model, device_ids=[local_rank], output_device=local_rank, find_unused_parameters=True)
@@ -222,6 +259,8 @@ def main() -> None:
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=cfg.grad_clip_norm)
             scaler.step(optimizer)
             scaler.update()
+            if ema is not None:
+                ema.update(model.module if is_ddp else model)
 
             if is_main and (global_step % 50 == 0 or it == steps_per_epoch - 1):
                 elapsed = time.time() - t_epoch
@@ -245,6 +284,7 @@ def main() -> None:
                 break
 
         raw_model = model.module if is_ddp else model
+        eval_model = ema.ema if ema is not None else raw_model
         if is_main:
             latest_ckpt = {
                 "epoch": epoch + 1,
@@ -254,11 +294,13 @@ def main() -> None:
                 "model": raw_model.state_dict(),
                 "optimizer": optimizer.state_dict(),
             }
+            if ema is not None:
+                latest_ckpt["ema"] = ema.ema.state_dict()
             torch.save(latest_ckpt, out_dir / "latest.pth")
 
         if is_main and ((epoch + 1) % args.val_every == 0 or epoch + 1 == cfg.epochs or (args.max_steps > 0 and global_step >= args.max_steps)):
             metrics = evaluate_coco(
-                raw_model,
+                eval_model,
                 cfg,
                 device=device,
                 max_images=args.val_max_images,
@@ -283,7 +325,7 @@ def main() -> None:
                         "best_mask_ap": best_mask_ap,
                         "metrics": metrics,
                         "config": cfg.to_dict(),
-                        "model": raw_model.state_dict(),
+                        "model": eval_model.state_dict(),
                     },
                     out_dir / "best.pth",
                 )

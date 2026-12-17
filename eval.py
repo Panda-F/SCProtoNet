@@ -164,6 +164,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--weights", type=str, required=True)
     p.add_argument("--data-root", type=str, default=None)
     p.add_argument("--img-size", type=int, default=None)
+    p.add_argument("--traditional-nms", action="store_true", help="Use per-class torchvision NMS.")
     p.add_argument("--max-images", type=int, default=-1)
     p.add_argument("--output-dir", type=str, default="runs/eval")
     return p.parse_args()
@@ -176,6 +177,8 @@ def main() -> None:
         cfg.data_root = args.data_root
     if args.img_size is not None:
         cfg.img_size = args.img_size
+    if args.traditional_nms:
+        cfg.traditional_nms = True
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = SCProtoNet(cfg).to(device)

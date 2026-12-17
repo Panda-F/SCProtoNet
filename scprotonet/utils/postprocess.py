@@ -48,34 +48,28 @@ def traditional_nms(
     scores: torch.Tensor,
     cfg: SCProtoNetConfig,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-    """Per-class torchvision NMS (no Cython extension required)."""
-    num_classes = scores.size(0)
-    idx_lst, cls_lst, scr_lst = [], [], []
-    scaled_boxes = boxes * cfg.img_size
-
-    for cls_id in range(num_classes):
-        cls_scores = scores[cls_id]
-        mask = cls_scores > cfg.nms_score_thresh
-        if not mask.any():
-            continue
-        inds = torch.nonzero(mask, as_tuple=False).squeeze(1)
-        keep = tv_ops.nms(scaled_boxes[inds], cls_scores[inds], cfg.nms_iou_thresh)
-        idx_lst.append(inds[keep])
-        cls_lst.append(torch.full_like(keep, cls_id))
-        scr_lst.append(cls_scores[inds[keep]])
-
-    if not idx_lst:
+    """Vectorized per-class GPU NMS via torchvision.ops.batched_nms (no Python class loop)."""
+    # scores: [num_classes, num_dets], boxes: [num_dets, 4], coefs: [num_dets, K]
+    cls_idx, det_idx = torch.nonzero(scores > cfg.nms_score_thresh, as_tuple=True)
+    if cls_idx.numel() == 0:
         empty = torch.empty(0, device=boxes.device)
         return empty.view(0, 4), empty.view(0, coefs.size(-1)), empty.long(), empty
 
-    all_idx = torch.cat(idx_lst, dim=0)
-    all_cls = torch.cat(cls_lst, dim=0)
-    all_scr = torch.cat(scr_lst, dim=0)
+    sel_scores = scores[cls_idx, det_idx]
+    sel_boxes = boxes[det_idx] * cfg.img_size
 
-    all_scr, order = all_scr.sort(dim=0, descending=True)
-    order = order[: cfg.max_detections]
-    sel = all_idx[order]
-    return boxes[sel], coefs[sel], all_cls[order], all_scr[: cfg.max_detections]
+    # Cap pre-NMS candidates to keep latency ultra-low on dense scenes
+    if sel_scores.numel() > 2000:
+        sel_scores, top_i = sel_scores.topk(2000)
+        cls_idx = cls_idx[top_i]
+        det_idx = det_idx[top_i]
+        sel_boxes = sel_boxes[top_i]
+
+    keep = tv_ops.batched_nms(sel_boxes, sel_scores, cls_idx, cfg.nms_iou_thresh)
+    keep = keep[: cfg.max_detections]
+
+    kept_det = det_idx[keep]
+    return boxes[kept_det], coefs[kept_det], cls_idx[keep], sel_scores[keep]
 
 
 @torch.no_grad()

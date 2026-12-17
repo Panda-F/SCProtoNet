@@ -381,7 +381,23 @@ class SCProtoNet(nn.Module):
             denom = pred_m.sum(dim=(0, 1)) + gt_m.sum(dim=(0, 1)) + 1.0
             dice_term = (1.0 - (2.0 * inter + 1.0) / denom).sum()
 
-            loss_m = loss_m + self.cfg.mask_alpha * bce_term + self.cfg.dice_alpha * dice_term
+            # Morphological Boundary Refinement term (Section IV.A.3)
+            boundary_term = torch.zeros((), device=coef_p.device)
+            if self.cfg.boundary_alpha > 0.0:
+                p_n = pred_m.permute(2, 0, 1).unsqueeze(1)  # [N, 1, H, W]
+                g_n = gt_m.permute(2, 0, 1).unsqueeze(1)
+                p_edge = F.max_pool2d(p_n, 3, stride=1, padding=1) + F.max_pool2d(-p_n, 3, stride=1, padding=1)
+                g_edge = F.max_pool2d(g_n, 3, stride=1, padding=1) + F.max_pool2d(-g_n, 3, stride=1, padding=1)
+                b_inter = (p_edge * g_edge).sum(dim=(1, 2, 3))
+                b_denom = p_edge.sum(dim=(1, 2, 3)) + g_edge.sum(dim=(1, 2, 3)) + 1.0
+                boundary_term = (1.0 - (2.0 * b_inter + 1.0) / b_denom).sum()
+
+            loss_m = (
+                loss_m
+                + self.cfg.mask_alpha * bce_term
+                + self.cfg.dice_alpha * dice_term
+                + self.cfg.boundary_alpha * boundary_term
+            )
 
         return loss_m / num_pos
 

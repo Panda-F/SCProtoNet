@@ -120,6 +120,9 @@ class SCProtoNetConfig:
     weight_decay: float = 0.05
     warmup_epochs: float = 2.0
     use_amp: bool = True
+    use_ema: bool = True
+    ema_decay: float = 0.9995
+    multi_scale_expand: bool = True
     grad_clip_norm: float = 10.0
 
     # Loss & Matching
@@ -129,6 +132,7 @@ class SCProtoNetConfig:
     bbox_alpha: float = 1.5
     mask_alpha: float = 6.125
     dice_alpha: float = 1.0
+    boundary_alpha: float = 0.5
     semantic_alpha: float = 1.0
     masks_to_train: int = 100
 
