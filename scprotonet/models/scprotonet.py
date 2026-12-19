@@ -166,7 +166,7 @@ class SCProtoNet(nn.Module):
     def from_pretrained(
         cls,
         repo_id: str = "Arkanaa/SCProtoNet",
-        filename: str = "scprotonet_swin_t_coco.safetensors",
+        filename: str = "scprotonet_swin_t_704_coco.safetensors",
         config_filename: str = "config.json",
         device: str = "cpu",
     ) -> "SCProtoNet":

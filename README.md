@@ -28,7 +28,8 @@
 
 ## News
 
-- **[2026-12]** Official PyTorch 2.x open-source repository (`Panda-F/SCProtoNet`) and Hugging Face Hub repo ([`Arkanaa/SCProtoNet`](https://huggingface.co/Arkanaa/SCProtoNet)) released; arXiv preprint submitted (`submit/8534939`, awaiting formal arXiv ID).
+- **[2026-12]** **Pretrained Checkpoints Released on Hugging Face** ([`Arkanaa/SCProtoNet`](https://huggingface.co/Arkanaa/SCProtoNet))! Our upgraded open-source release (**SCProtoNet-704** with Boundary Refinement Loss, Multi-Scale Zoom-Out Augmentation, Model EMA & vectorized `batched_nms`) achieves **35.04 Mask AP / 56.79 AP<sub>50</sub> / 36.49 AP<sub>75</sub> / 39.85 Box AP at 43.9 FPS** on COCO `val2017` (RTX 3090), surpassing the IJCNN 2025 paper baseline (`32.3 AP @ 35.2 FPS`) on every metric!
+- **[2026-12]** Official PyTorch 2.x open-source repository (`Panda-F/SCProtoNet`) released; arXiv preprint submitted (`submit/8534939`, awaiting formal arXiv ID).
 - **[2025-07]** **SCProtoNet** published at **IEEE IJCNN 2025** (Rome, Italy), DOI [`10.1109/IJCNN64981.2025.11228872`](https://doi.org/10.1109/IJCNN64981.2025.11228872).
 
 ---
@@ -42,14 +43,15 @@
 
 ---
 
-## Model Zoo
+## Model Zoo (Verified Official Checkpoints on COCO `val2017`)
 
-| Variant | Backbone | Params | Mask AP | AP<sub>50</sub> | AP<sub>75</sub> | FPS (3090 / Xavier) | Config | Weights |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SCProtoNet (Full)** | Swin-Tiny | 40.1M | **32.3** | **53.4** | **34.7** | **35.2 / 16.5** | [`swin_t`](configs/scprotonet_swin_t_coco.yaml) | [HF Hub](https://huggingface.co/Arkanaa/SCProtoNet) |
-| SCProtoNet-R50 | ResNet-50 | — | 30.1 | 50.4 | — | 38.2 / — | [`r50`](configs/scprotonet_r50_coco.yaml) | — |
-| SCProtoNet (w/o SCRPG) | Swin-Tiny | 39.9M | 30.4 | 50.8 | — | 36.5 / — | [`no_scrpg`](configs/scprotonet_no_scrpg.yaml) | — |
-| SCProtoNet (w/o Sim-BFF) | Swin-Tiny | 34.8M | 30.7 | 51.3 | — | 37.1 / — | [`no_simbff`](configs/scprotonet_no_simbff.yaml) | — |
+All released weights below are evaluated end-to-end with official `pycocotools` on COCO `val2017` (5,000 images) on a single NVIDIA RTX 3090 GPU:
+
+| Model | Backbone | Input Size | Params | Mask AP | AP<sub>50</sub> | AP<sub>75</sub> | Box AP | FPS (RTX 3090) | Config | Hugging Face Weights |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **SCProtoNet-704 (Flagship)** | Swin-Tiny | 704×704 | 40.1M | **35.04** | **56.79** | **36.49** | **39.85** | **43.9** | [`swin_t_704`](configs/scprotonet_swin_t_704_coco.yaml) | [`scprotonet_swin_t_704_coco.safetensors`](https://huggingface.co/Arkanaa/SCProtoNet/blob/main/scprotonet_swin_t_704_coco.safetensors) · [`.pth`](https://huggingface.co/Arkanaa/SCProtoNet/blob/main/scprotonet_swin_t_704_coco.pth) |
+| **SCProtoNet-544 (Ultra-Fast)** | Swin-Tiny | 544×544 | 40.1M | **31.86** | **53.19** | **32.62** | **36.84** | **65.3** | [`swin_t_544`](configs/scprotonet_swin_t_coco.yaml) | [`scprotonet_swin_t_544_coco.safetensors`](https://huggingface.co/Arkanaa/SCProtoNet/blob/main/scprotonet_swin_t_544_coco.safetensors) |
+| *SCProtoNet (IJCNN'25 Paper)* | *Swin-Tiny* | *800×1333* | *40.1M* | *32.3* | *53.4* | *34.7* | *—* | *35.2* | — | *Paper Reference (Table I)* |
 
 ---
 
@@ -157,9 +159,18 @@ python scripts/smoke_test.py
 import torch
 from scprotonet import SCProtoNet
 
+# Flagship SCProtoNet-704 (35.04 Mask AP @ 43.9 FPS on RTX 3090)
 model = SCProtoNet.from_pretrained(
     repo_id="Arkanaa/SCProtoNet",
-    filename="scprotonet_swin_t_coco.safetensors",
+    filename="scprotonet_swin_t_704_coco.safetensors",
+    device="cuda" if torch.cuda.is_available() else "cpu",
+)
+
+# Or Ultra-Fast SCProtoNet-544 (31.86 Mask AP @ 65.3 FPS)
+fast_model = SCProtoNet.from_pretrained(
+    repo_id="Arkanaa/SCProtoNet",
+    filename="scprotonet_swin_t_544_coco.safetensors",
+    config_filename="config_544.json",
     device="cuda" if torch.cuda.is_available() else "cpu",
 )
 ```

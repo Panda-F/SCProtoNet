@@ -27,7 +27,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--config", type=str, default="configs/scprotonet_swin_t_coco.yaml")
     p.add_argument("--weights", type=str, default=None, help="Local .pth or .safetensors checkpoint.")
     p.add_argument("--hf-repo", type=str, default=None, help="Hugging Face repo ID (e.g., Arkanaa/SCProtoNet).")
-    p.add_argument("--hf-file", type=str, default="scprotonet_swin_t_coco.safetensors")
+    p.add_argument("--hf-file", type=str, default="scprotonet_swin_t_704_coco.safetensors")
+    p.add_argument("--hf-config", type=str, default="config.json")
     p.add_argument("--source", type=str, required=True, help="Image file or folder.")
     p.add_argument("--output", type=str, default="outputs/pred.jpg", help="Output file or folder.")
     p.add_argument("--score-thresh", type=float, default=0.3)
@@ -78,7 +79,12 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     if args.hf_repo:
-        model = SCProtoNet.from_pretrained(args.hf_repo, filename=args.hf_file, device=str(device))
+        model = SCProtoNet.from_pretrained(
+            args.hf_repo,
+            filename=args.hf_file,
+            config_filename=args.hf_config,
+            device=str(device),
+        )
         cfg = model.cfg
     else:
         cfg = SCProtoNetConfig.from_yaml(args.config)
