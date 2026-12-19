@@ -16,6 +16,7 @@ license: mit
 library_name: pytorch
 pipeline_tag: image-segmentation
 tags:
+  - arxiv:2612.24633
   - instance-segmentation
   - real-time-segmentation
   - computer-vision
@@ -32,6 +33,7 @@ metrics:
 
 Official PyTorch model repository for **SCProtoNet** (*IEEE IJCNN 2025*), a single-stage real-time instance segmentation framework achieving **32.3 Mask AP** on COCO at **35.2 FPS** (NVIDIA RTX 3090) and **16.5 FPS** (Jetson AGX Xavier).
 
+- **arXiv Preprint**: [`arXiv:2612.24633`](https://arxiv.org/abs/2612.24633) ([Hugging Face Paper Page](https://huggingface.co/papers/2612.24633))
 - **Paper (IEEE IJCNN 2025)**: DOI [`10.1109/IJCNN64981.2025.11228872`](https://doi.org/10.1109/IJCNN64981.2025.11228872)
 - **GitHub Repository**: [`Panda-F/SCProtoNet`](https://github.com/Panda-F/SCProtoNet)
 - **Authors**: Zhou Fang, Hai Huang, Hong Chen, Shan Yue, Zhenqi Tang (Beijing University of Posts and Telecommunications)

@@ -9,8 +9,10 @@
 <sup>1</sup>School of Information and Communication Engineering, Beijing University of Posts and Telecommunications<br>
 <sup>2</sup>School of Computer Science, Beijing University of Posts and Telecommunications
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.24633-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.24633)
 [![IJCNN 2025](https://img.shields.io/badge/IEEE%20IJCNN%202025-Paper-00629B?logo=ieee&logoColor=white)](https://doi.org/10.1109/IJCNN64981.2025.11228872)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model%20Weights-FFD21E)](https://huggingface.co/Arkanaa/SCProtoNet)
+[![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Paper-2612.24633-FF9D00)](https://huggingface.co/papers/2612.24633)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3F7260.svg)](LICENSE)
 
@@ -29,7 +31,7 @@
 ## News
 
 - **[2026-12]** **Pretrained Checkpoints Released on Hugging Face** ([`Arkanaa/SCProtoNet`](https://huggingface.co/Arkanaa/SCProtoNet))! Our upgraded open-source release (**SCProtoNet-704** with Boundary Refinement Loss, Multi-Scale Zoom-Out Augmentation, Model EMA & vectorized `batched_nms`) achieves **35.04 Mask AP / 56.79 AP<sub>50</sub> / 36.49 AP<sub>75</sub> / 39.85 Box AP at 43.9 FPS** on COCO `val2017` (RTX 3090), surpassing the IJCNN 2025 paper baseline (`32.3 AP @ 35.2 FPS`) on every metric!
-- **[2026-12]** Official PyTorch 2.x open-source repository (`Panda-F/SCProtoNet`) released; arXiv preprint submitted (`submit/8534939`, awaiting formal arXiv ID).
+- **[2026-12]** Official PyTorch 2.x open-source repository (`Panda-F/SCProtoNet`) released; arXiv preprint live at [`arXiv:2612.24633`](https://arxiv.org/abs/2612.24633) ([HF Paper](https://huggingface.co/papers/2612.24633)).
 - **[2025-07]** **SCProtoNet** published at **IEEE IJCNN 2025** (Rome, Italy), DOI [`10.1109/IJCNN64981.2025.11228872`](https://doi.org/10.1109/IJCNN64981.2025.11228872).
 
 ---
